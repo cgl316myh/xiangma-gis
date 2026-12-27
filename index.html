@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="case-images/shop-logo.png">
+<link rel="icon" href="web-images/shop-logo.webp">
 <title>祥码 GIS 开发工作室 · 综合演示</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#f4f7f9; --bg2:#eaf0f3; --panel:#ffffff; --panel2:#eef4f6;
@@ -583,7 +583,7 @@ footer{background:#050c14;border-top:1px solid var(--dark-line);color:var(--d-in
   <div class="wrap nav-in">
     <a class="brand" href="#top">
       <span class="brand-mark">
-        <img src="case-images/shop-logo.png" alt="祥码 GIS 开发工作室 Logo">
+        <img decoding="async" src="web-images/shop-logo.webp" alt="祥码 GIS 开发工作室 Logo">
       </span>
       <span>祥码 GIS<small>开发工作室</small></span>
     </a>
@@ -627,19 +627,19 @@ footer{background:#050c14;border-top:1px solid var(--dark-line);color:var(--d-in
     </div>
     <div class="hero-cats" aria-label="四大真实交付分类快捷预览">
       <button type="button" class="hero-cat-card" data-jump-cat="0">
-        <div class="hc-img-wrap"><img src="case-images/WebGIS数据大屏/智慧矿山一张图1.png" alt="WebGIS数据大屏预览"></div>
+        <div class="hc-img-wrap"><img decoding="async" src="web-images/WebGIS数据大屏/智慧矿山一张图1.webp" alt="WebGIS数据大屏预览"></div>
         <div class="hc-meta"><span class="hc-name">WebGIS 数据大屏</span><span class="hc-cnt">9张</span></div>
       </button>
       <button type="button" class="hero-cat-card" data-jump-cat="1">
-        <div class="hc-img-wrap"><img src="case-images/MaxEnt适生区分析/中药材区划分析系统主界面.png" alt="MaxEnt适生区分析预览"></div>
+        <div class="hc-img-wrap"><img decoding="async" src="web-images/MaxEnt适生区分析/中药材区划分析系统主界面.webp" alt="MaxEnt适生区分析预览"></div>
         <div class="hc-meta"><span class="hc-name">MaxEnt 适生区分析</span><span class="hc-cnt">4张</span></div>
       </button>
       <button type="button" class="hero-cat-card" data-jump-cat="2">
-        <div class="hc-img-wrap"><img src="case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.png" alt="ArcEngine 桌面工具预览"></div>
+        <div class="hc-img-wrap"><img decoding="async" src="web-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.webp" alt="ArcEngine 桌面工具预览"></div>
         <div class="hc-meta"><span class="hc-name">ArcEngine 桌面工具</span><span class="hc-cnt">11张</span></div>
       </button>
       <button type="button" class="hero-cat-card" data-jump-cat="3">
-        <div class="hc-img-wrap"><img src="case-images/其他/无人机航线批量规划.png" alt="其他工具与采集预览"></div>
+        <div class="hc-img-wrap"><img decoding="async" src="web-images/其他/无人机航线批量规划.webp" alt="其他工具与采集预览"></div>
         <div class="hc-meta"><span class="hc-name">其他</span><span class="hc-cnt">6张</span></div>
       </button>
     </div>
@@ -680,7 +680,7 @@ footer{background:#050c14;border-top:1px solid var(--dark-line);color:var(--d-in
           <div class="stage-viewer" id="stageViewer" title="点击全屏放大查看">
             <span class="stage-badge" id="stageBadge">真实案例截图 · 已脱敏</span>
             <button type="button" class="stage-nav prev" id="stagePrev" aria-label="上一张">‹</button>
-            <img id="stageImg" alt="真实案例截图">
+            <img id="stageImg" decoding="async" alt="真实案例截图">
             <button type="button" class="stage-nav next" id="stageNext" aria-label="下一张">›</button>
           </div>
           <div class="stage-caption">
@@ -930,7 +930,7 @@ footer{background:#050c14;border-top:1px solid var(--dark-line);color:var(--d-in
         <a class="btn" href="#consult">先整理咨询文本</a>
         <div class="wechat-qr-card">
           <div class="wechat-qr-box" id="wechatQrBox">
-            <img src="case-images/wechat-qr.png" alt="扫描二维码添加微信 13681513675" onerror="this.parentElement.classList.add('is-empty');this.parentElement.textContent='请将微信二维码放入 case-images/wechat-qr.png';">
+            <img loading="lazy" decoding="async" src="web-images/wechat-qr.webp" alt="扫描二维码添加微信 13681513675" onerror="this.parentElement.classList.add('is-empty');this.parentElement.textContent='请将微信二维码放入 web-images/wechat-qr.webp';">
           </div>
           <div class="wechat-qr-text">
             <small>WECHAT QR</small>
@@ -1016,15 +1016,15 @@ var CATEGORIES = [
     langs:"C# / Java / Python / Scala / JavaScript",
     db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
     items:[
-      {src:"case-images/WebGIS数据大屏/智慧矿山一张图1.png",title:"智慧矿山一张图",desc:"环境在线监测、边坡与雨量监测同屏展示，影像底图叠加点位与阈值预警。",tags:["一张图","实时监测","影像底图"]},
-      {src:"case-images/WebGIS数据大屏/泗阳县农乡一体化供水工程.png",title:"泗阳县农乡一体化供水工程",desc:"水厂、水源地与一至三级供水管网分层控制，支持点击要素查询属性信息。",tags:["供水管网","分层控制","属性查询"]},
-      {src:"case-images/WebGIS数据大屏/湖州影像图显示.png",title:"湖州影像图显示（航道工程）",desc:"正射影像叠加征拆红线 / 航道中心线，配套图层目录与量测工具。",tags:["正射影像","航道工程","图层量测"]},
-      {src:"case-images/WebGIS数据大屏/车载运行平台系统01.png",title:"车载运行平台系统 · 界面一",desc:"面向车辆调度与轨迹管理的 WebGIS 平台，支持起终点与途经点规划。",tags:["车载平台","轨迹规划","调度"]},
-      {src:"case-images/WebGIS数据大屏/车载运行平台系统02.png",title:"车载运行平台系统 · 界面二",desc:"支持自动路径生成、手绘路径、停留时长配置与历史轨迹保存。",tags:["手绘路径","轨迹回放","状态管理"]},
-      {src:"case-images/WebGIS数据大屏/城市公共设施.png",title:"城市公共设施 WebGIS",desc:"城市公共设施空间分布展示、分类检索与地图交互查询。",tags:["公共设施","空间检索","WebGIS"]},
-      {src:"case-images/WebGIS数据大屏/管网系统.png",title:"管网系统一张图",desc:"地下/市政管网数据可视化管理，支持图层开关与管线详情查看。",tags:["管网系统","可视化","台账联动"]},
-      {src:"case-images/WebGIS数据大屏/webGis智能绘图.png",title:"WebGIS 智能绘图 · 操作界面",desc:"浏览器端在线绘图标注与专题图配置，减少桌面端手工制图步骤。",tags:["在线绘图","专题配置","Web端"]},
-      {src:"case-images/WebGIS数据大屏/webGis智能绘图输出.png",title:"WebGIS 智能绘图 · 出图成果",desc:"智能绘图自动输出规范图件，直接用于汇报、归档与业务审批。",tags:["自动出图","成果导出","规范排版"]}
+      {src:"web-images/WebGIS数据大屏/智慧矿山一张图1.webp",title:"智慧矿山一张图",desc:"环境在线监测、边坡与雨量监测同屏展示，影像底图叠加点位与阈值预警。",tags:["一张图","实时监测","影像底图"]},
+      {src:"web-images/WebGIS数据大屏/泗阳县农乡一体化供水工程.webp",title:"泗阳县农乡一体化供水工程",desc:"水厂、水源地与一至三级供水管网分层控制，支持点击要素查询属性信息。",tags:["供水管网","分层控制","属性查询"]},
+      {src:"web-images/WebGIS数据大屏/湖州影像图显示.webp",title:"湖州影像图显示（航道工程）",desc:"正射影像叠加征拆红线 / 航道中心线，配套图层目录与量测工具。",tags:["正射影像","航道工程","图层量测"]},
+      {src:"web-images/WebGIS数据大屏/车载运行平台系统01.webp",title:"车载运行平台系统 · 界面一",desc:"面向车辆调度与轨迹管理的 WebGIS 平台，支持起终点与途经点规划。",tags:["车载平台","轨迹规划","调度"]},
+      {src:"web-images/WebGIS数据大屏/车载运行平台系统02.webp",title:"车载运行平台系统 · 界面二",desc:"支持自动路径生成、手绘路径、停留时长配置与历史轨迹保存。",tags:["手绘路径","轨迹回放","状态管理"]},
+      {src:"web-images/WebGIS数据大屏/城市公共设施.webp",title:"城市公共设施 WebGIS",desc:"城市公共设施空间分布展示、分类检索与地图交互查询。",tags:["公共设施","空间检索","WebGIS"]},
+      {src:"web-images/WebGIS数据大屏/管网系统.webp",title:"管网系统一张图",desc:"地下/市政管网数据可视化管理，支持图层开关与管线详情查看。",tags:["管网系统","可视化","台账联动"]},
+      {src:"web-images/WebGIS数据大屏/webGis智能绘图.webp",title:"WebGIS 智能绘图 · 操作界面",desc:"浏览器端在线绘图标注与专题图配置，减少桌面端手工制图步骤。",tags:["在线绘图","专题配置","Web端"]},
+      {src:"web-images/WebGIS数据大屏/webGis智能绘图输出.webp",title:"WebGIS 智能绘图 · 出图成果",desc:"智能绘图自动输出规范图件，直接用于汇报、归档与业务审批。",tags:["自动出图","成果导出","规范排版"]}
     ]
   },
   {
@@ -1038,10 +1038,10 @@ var CATEGORIES = [
     langs:"C# / Java / Python / Scala / JavaScript",
     db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
     items:[
-      {src:"case-images/MaxEnt适生区分析/中药材区划分析系统主界面.png",title:"中药材区划分析系统 · 主界面",desc:"围绕中药材适生区与产地分布的一体化分析系统主界面，串联数据与区划结果。",tags:["区划分析","中药材","系统界面"]},
-      {src:"case-images/MaxEnt适生区分析/中药材区划分析系统因子权重.png",title:"中药材区划分析系统 · 因子权重",desc:"支持多环境变量因子权重配置与调整，直观反馈不同因子对区划结果的贡献。",tags:["因子权重","参数配置","模型调优"]},
-      {src:"case-images/MaxEnt适生区分析/1798373657.png",title:"WorldClim 生物气候数据源",desc:"采用 30 秒至 10 分多分辨率气候变量（气温、降水、辐射、风速、水汽压 GeoTiff）。",tags:["WorldClim","气候变量","数据源"]},
-      {src:"case-images/MaxEnt适生区分析/1798373667.png",title:"HWSD v2.0 全球土壤数据库",desc:"引入 1km 分辨率、覆盖 30,000+ 土壤单元与 7 层土层属性的土壤环境变量数据。",tags:["HWSD v2.0","土壤数据","特征工程"]}
+      {src:"web-images/MaxEnt适生区分析/中药材区划分析系统主界面.webp",title:"中药材区划分析系统 · 主界面",desc:"围绕中药材适生区与产地分布的一体化分析系统主界面，串联数据与区划结果。",tags:["区划分析","中药材","系统界面"]},
+      {src:"web-images/MaxEnt适生区分析/中药材区划分析系统因子权重.webp",title:"中药材区划分析系统 · 因子权重",desc:"支持多环境变量因子权重配置与调整，直观反馈不同因子对区划结果的贡献。",tags:["因子权重","参数配置","模型调优"]},
+      {src:"web-images/MaxEnt适生区分析/1798373657.webp",title:"WorldClim 生物气候数据源",desc:"采用 30 秒至 10 分多分辨率气候变量（气温、降水、辐射、风速、水汽压 GeoTiff）。",tags:["WorldClim","气候变量","数据源"]},
+      {src:"web-images/MaxEnt适生区分析/1798373667.webp",title:"HWSD v2.0 全球土壤数据库",desc:"引入 1km 分辨率、覆盖 30,000+ 土壤单元与 7 层土层属性的土壤环境变量数据。",tags:["HWSD v2.0","土壤数据","特征工程"]}
     ]
   },
   {
@@ -1055,17 +1055,17 @@ var CATEGORIES = [
     langs:"C# / Java / Python / Scala / JavaScript",
     db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
     items:[
-      {src:"case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.png",title:"勘界报告自动出图与组卷系统 · 01",desc:"自动套用模板生成勘测定界图件，红线、界址点与边长标注批量输出。",tags:["自动出图","组卷","模板套打"]},
-      {src:"case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统02.png",title:"勘界报告自动出图与组卷系统 · 02",desc:"结合报告流程自动归集图件与表格成果，大幅缩短手工排版耗时。",tags:["勘界报告","批处理","成果归档"]},
-      {src:"case-images/arcEngine桌面工具/湖南省基础地理信息数据库管理系统.png",title:"湖南省基础地理信息数据库管理系统",desc:"面向省级基础地理数据的入库、更新、浏览、查询分析与权限日志管理。",tags:["省级建库","C/S架构","历史回溯"]},
-      {src:"case-images/arcEngine桌面工具/湖南基础地理信息系统.png",title:"湖南基础地理信息系统",desc:"配套基础地理数据浏览、专题制图、统计分析与数据提取输出功能。",tags:["基础地理","制图输出","空间分析"]},
-      {src:"case-images/arcEngine桌面工具/内蒙古标准图幅遗漏检查系统.png",title:"内蒙古标准图幅遗漏检查系统",desc:"标准图幅批量加载、检索统计、遗漏检查与栅格图格式转换。",tags:["图幅检查","数据质检","格式转换"]},
-      {src:"case-images/arcEngine桌面工具/中国输入传染病传播风险评估地理信息管理系统.png",title:"中国输入传染病传播风险评估系统",desc:"基于地理信息管理病例与环境风险因子，支撑传播风险评估与决策展示。",tags:["公共卫生","风险评估","空间管理"]},
-      {src:"case-images/arcEngine桌面工具/城市更新潜力评价与验证系统.png",title:"城市更新潜力评价与验证系统 · 01",desc:"构建评价指标与空间模型，支持城市更新潜力片区识别与可视化。",tags:["城市更新","潜力评价","指标模型"]},
-      {src:"case-images/arcEngine桌面工具/城市更新潜力评价与验证系统2.png",title:"城市更新潜力评价与验证系统 · 02",desc:"评价结果多维度验证与对比展示，辅助规划审批与决策汇报。",tags:["结果验证","专题制图","规划辅助"]},
-      {src:"case-images/arcEngine桌面工具/1798373320.png",title:"合肥市滑坡灾害信息管理系统",desc:"支持地图浏览、制图、量算以及滑坡灾害编目与分布特征分析。",tags:["地质灾害","编目管理","分布特征"]},
-      {src:"case-images/arcEngine桌面工具/1798373324.png",title:"武汉市智慧学校管理系统",desc:"整合高校、医院、道路与管网图层，提供路线规划与周边设施检索。",tags:["智慧校园","路线规划","周边检索"]},
-      {src:"case-images/arcEngine桌面工具/1798373353.png",title:"空间查询与选择工具定制",desc:"包含学校/商超/路网图层的空间分析、栅格计算、容限配置与版式视图。",tags:["空间分析","栅格计算","工具定制"]}
+      {src:"web-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.webp",title:"勘界报告自动出图与组卷系统 · 01",desc:"自动套用模板生成勘测定界图件，红线、界址点与边长标注批量输出。",tags:["自动出图","组卷","模板套打"]},
+      {src:"web-images/arcEngine桌面工具/勘界报告自动出图与组卷系统02.webp",title:"勘界报告自动出图与组卷系统 · 02",desc:"结合报告流程自动归集图件与表格成果，大幅缩短手工排版耗时。",tags:["勘界报告","批处理","成果归档"]},
+      {src:"web-images/arcEngine桌面工具/湖南省基础地理信息数据库管理系统.webp",title:"湖南省基础地理信息数据库管理系统",desc:"面向省级基础地理数据的入库、更新、浏览、查询分析与权限日志管理。",tags:["省级建库","C/S架构","历史回溯"]},
+      {src:"web-images/arcEngine桌面工具/湖南基础地理信息系统.webp",title:"湖南基础地理信息系统",desc:"配套基础地理数据浏览、专题制图、统计分析与数据提取输出功能。",tags:["基础地理","制图输出","空间分析"]},
+      {src:"web-images/arcEngine桌面工具/内蒙古标准图幅遗漏检查系统.webp",title:"内蒙古标准图幅遗漏检查系统",desc:"标准图幅批量加载、检索统计、遗漏检查与栅格图格式转换。",tags:["图幅检查","数据质检","格式转换"]},
+      {src:"web-images/arcEngine桌面工具/中国输入传染病传播风险评估地理信息管理系统.webp",title:"中国输入传染病传播风险评估系统",desc:"基于地理信息管理病例与环境风险因子，支撑传播风险评估与决策展示。",tags:["公共卫生","风险评估","空间管理"]},
+      {src:"web-images/arcEngine桌面工具/城市更新潜力评价与验证系统.webp",title:"城市更新潜力评价与验证系统 · 01",desc:"构建评价指标与空间模型，支持城市更新潜力片区识别与可视化。",tags:["城市更新","潜力评价","指标模型"]},
+      {src:"web-images/arcEngine桌面工具/城市更新潜力评价与验证系统2.webp",title:"城市更新潜力评价与验证系统 · 02",desc:"评价结果多维度验证与对比展示，辅助规划审批与决策汇报。",tags:["结果验证","专题制图","规划辅助"]},
+      {src:"web-images/arcEngine桌面工具/1798373320.webp",title:"合肥市滑坡灾害信息管理系统",desc:"支持地图浏览、制图、量算以及滑坡灾害编目与分布特征分析。",tags:["地质灾害","编目管理","分布特征"]},
+      {src:"web-images/arcEngine桌面工具/1798373324.webp",title:"武汉市智慧学校管理系统",desc:"整合高校、医院、道路与管网图层，提供路线规划与周边设施检索。",tags:["智慧校园","路线规划","周边检索"]},
+      {src:"web-images/arcEngine桌面工具/1798373353.webp",title:"空间查询与选择工具定制",desc:"包含学校/商超/路网图层的空间分析、栅格计算、容限配置与版式视图。",tags:["空间分析","栅格计算","工具定制"]}
     ]
   },
   {
@@ -1079,12 +1079,12 @@ var CATEGORIES = [
     langs:"C# / Java / Python / Scala / JavaScript",
     db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
     items:[
-      {src:"case-images/其他/无人机航线批量规划.png",title:"无人机航线批量规划",desc:"按作业区域批量生成无人机飞行航线参数，减少外业逐条手工规划工作量。",tags:["无人机","批量规划","外业效率"]},
-      {src:"case-images/其他/KML扩展数据编辑器.png",title:"KML 扩展数据编辑器",desc:"可视化读取与编辑 KML 扩展字段（ExtendedData），方便与行业平台对接。",tags:["KML","属性编辑","工具软件"]},
-      {src:"case-images/其他/多机总回放合并.png",title:"多机总回放合并",desc:"将多台设备或架次的轨迹数据统一时间轴合并回放，便于综合复盘与核查。",tags:["多机合并","轨迹回放","数据处理"]},
-      {src:"case-images/其他/移动端采集系统.jpg",title:"移动端采集系统 · 界面一",desc:"面向野外调查与巡检的手机端采集工具，支持位置定位与记录上报。",tags:["移动端","外业采集","现场作业"]},
-      {src:"case-images/其他/移动端采集系统02.jpg",title:"移动端采集系统 · 界面二",desc:"支持采集表单录入、属性维护与图斑/点位现场关联。",tags:["表单录入","图斑关联","离线支持"]},
-      {src:"case-images/其他/移动端采集系统03.jpg",title:"移动端采集系统 · 界面三",desc:"外业成果汇总查看与数据回传，衔接桌面端或 WebGIS 管理系统。",tags:["数据回传","外业核查","移动GIS"]}
+      {src:"web-images/其他/无人机航线批量规划.webp",title:"无人机航线批量规划",desc:"按作业区域批量生成无人机飞行航线参数，减少外业逐条手工规划工作量。",tags:["无人机","批量规划","外业效率"]},
+      {src:"web-images/其他/KML扩展数据编辑器.webp",title:"KML 扩展数据编辑器",desc:"可视化读取与编辑 KML 扩展字段（ExtendedData），方便与行业平台对接。",tags:["KML","属性编辑","工具软件"]},
+      {src:"web-images/其他/多机总回放合并.webp",title:"多机总回放合并",desc:"将多台设备或架次的轨迹数据统一时间轴合并回放，便于综合复盘与核查。",tags:["多机合并","轨迹回放","数据处理"]},
+      {src:"web-images/其他/移动端采集系统.webp",title:"移动端采集系统 · 界面一",desc:"面向野外调查与巡检的手机端采集工具，支持位置定位与记录上报。",tags:["移动端","外业采集","现场作业"]},
+      {src:"web-images/其他/移动端采集系统02.webp",title:"移动端采集系统 · 界面二",desc:"支持采集表单录入、属性维护与图斑/点位现场关联。",tags:["表单录入","图斑关联","离线支持"]},
+      {src:"web-images/其他/移动端采集系统03.webp",title:"移动端采集系统 · 界面三",desc:"外业成果汇总查看与数据回传，衔接桌面端或 WebGIS 管理系统。",tags:["数据回传","外业核查","移动GIS"]}
     ]
   }
 ];
