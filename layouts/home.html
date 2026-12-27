@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="case-images/shop-logo.png">
 <title>祥码 GIS 开发工作室 · 综合演示</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,9 +52,10 @@ a{color:var(--teal-ink)}
 .nav-in{display:flex;align-items:center;gap:18px;min-height:58px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand-mark{
-  width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(140deg,#0d9488,#0891b2);color:#fff;
+  width:38px;height:38px;border-radius:9px;flex:none;display:block;
+  overflow:hidden;background:#fff;border:1px solid var(--line);
 }
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand small{display:block;font-size:11px;font-weight:500;color:var(--ink2);letter-spacing:.18em}
 .nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav-links::-webkit-scrollbar{display:none}
@@ -63,82 +64,129 @@ a{color:var(--teal-ink)}
   padding:8px 12px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:38px;
 }
 .nav-links a:hover{color:var(--ink);background:var(--panel2)}
-.nav-cta{
-  background:var(--teal);color:#fff!important;font-weight:700!important;
+.nav-links a.active,.nav-links a.active:hover{
+  background:var(--teal);color:#fff;font-weight:700;
 }
-@media (prefers-color-scheme:dark){.nav-cta{color:#04211c!important}}
+@media (prefers-color-scheme:dark){.nav-links a.active,.nav-links a.active:hover{color:#04211c}}
 @media (max-width:720px){
   .brand small{display:none}.nav-links{overflow:visible}
   .nav-links a{padding:8px 8px;font-size:13px}
-  .nav-links a:nth-child(3),.nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}
+  .nav-links a:nth-child(3),.nav-links a:nth-child(4),.nav-links a:nth-child(5),.nav-links a:nth-child(6){display:none}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:var(--dark);color:var(--d-ink)}
+.hero{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);scroll-margin-top:58px}
 .hero::before{
-  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;
   background:
-    radial-gradient(720px 380px at 82% -10%,rgba(20,184,166,.28),transparent 62%),
-    radial-gradient(560px 340px at 6% 108%,rgba(8,145,178,.22),transparent 60%);
+    radial-gradient(720px 380px at 84% -10%,rgba(13,148,136,.12),transparent 62%),
+    radial-gradient(560px 340px at 6% 108%,rgba(8,145,178,.09),transparent 60%);
 }
 .hero-grid-bg{
-  position:absolute;inset:0;pointer-events:none;opacity:.16;
-  background-image:linear-gradient(rgba(147,197,253,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.35) 1px,transparent 1px);
+  position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(16,32,43,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(16,32,43,.07) 1px,transparent 1px);
   background-size:56px 56px;
   mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 78%);
 }
-.hero-in{position:relative;padding-top:56px;padding-bottom:34px}
-.hero-kicker{display:flex;align-items:center;gap:10px;color:#5eead4;font-size:13px;font-weight:700;letter-spacing:.22em}
-.hero-kicker::before{content:"";width:28px;height:2px;background:#2dd4bf}
+.hero-in{
+  position:relative;padding-top:18px;padding-bottom:16px;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+  gap:28px;align-items:center;
+}
+.hero-copy{min-width:0}
+.hero-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hero-cat-card{
+  position:relative;display:block;width:100%;padding:0;text-align:left;
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);
+  box-shadow:0 6px 18px rgba(8,35,48,.07);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.hero-cat-card:hover{
+  transform:translateY(-2px);border-color:var(--teal);
+  box-shadow:0 12px 26px rgba(8,35,48,.14);
+}
+.hero-cat-card .hc-img-wrap{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel2);
+}
+.hero-cat-card img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .28s ease;
+}
+.hero-cat-card:hover img{transform:scale(1.05)}
+.hero-cat-card .hc-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;font-size:13px;font-weight:700;color:var(--ink);
+}
+.hero-cat-card .hc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-cat-card .hc-cnt{
+  flex:none;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+  color:var(--teal-ink);background:color-mix(in srgb,var(--teal) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);
+  border-radius:999px;padding:1px 7px;
+}
+@media (max-width:920px){
+  .hero-in{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:480px){
+  .hero-cats{gap:8px}
+  .hero-cat-card .hc-meta{padding:6px 8px;font-size:12px}
+}
+.hero-kicker{display:flex;align-items:center;gap:10px;color:var(--teal-ink);font-size:13px;font-weight:700;letter-spacing:.22em}
+.hero-kicker::before{content:"";width:28px;height:2px;background:var(--teal)}
 .hero h1{
   font-family:"Noto Serif SC",serif;font-weight:900;
-  font-size:clamp(32px,5.4vw,56px);line-height:1.22;margin:16px 0 14px;letter-spacing:.01em;max-width:15em;
+  font-size:clamp(30px,4.8vw,48px);line-height:1.18;margin:10px 0 10px;letter-spacing:.01em;max-width:15em;
 }
-.hero h1 .hl{color:#2dd4bf}
-.hero-sub{color:var(--d-ink2);font-size:clamp(15px,2vw,18px);max-width:44em;margin:0}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero h1 .hl{color:var(--teal-ink)}
+.hero-sub{color:var(--ink2);font-size:clamp(14.5px,1.8vw,17px);max-width:46em;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn{
   display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;
   border-radius:999px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;
   transition:transform .15s ease,background .15s ease;
 }
 .btn:active{transform:scale(.98)}
-.btn-primary{background:#14b8a6;color:#03211c}
-.btn-primary:hover{background:#2dd4bf}
-.btn-ghost{background:transparent;color:var(--d-ink);border-color:var(--dark-line)}
-.btn-ghost:hover{border-color:#2dd4bf;color:#5eead4}
-.hero-stats{
-  position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-  background:var(--dark-line);border:1px solid var(--dark-line);border-radius:var(--radius);
-  overflow:hidden;margin-top:38px;
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:#0f766e}
+@media (prefers-color-scheme:dark){.btn-primary{color:#03211c}.btn-primary:hover{background:#5eead4}}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-ink)}
+.hero-cred-line{
+  margin-top:12px;font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
 }
-.hero-stats>div{background:rgba(12,28,44,.92);padding:18px 20px}
-.hero-stats b{display:block;font-size:clamp(22px,3.4vw,32px);font-weight:900;color:#fff;line-height:1.15}
-.hero-stats b .unit{font-size:.52em;color:#5eead4;font-weight:700;margin-left:2px}
-.hero-stats span{font-size:13px;color:var(--d-ink2)}
-@media (max-width:720px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-in{padding-top:40px;padding-bottom:26px}}
+.hero-cred-line span{display:inline-flex;align-items:center;gap:6px}
+.hero-cred-line i{width:4px;height:4px;border-radius:50%;background:var(--teal);display:inline-block}
+@media (max-width:720px){.hero-in{padding-top:14px;padding-bottom:14px}}
 
 /* ---------- sections ---------- */
-section{padding:64px 0}
-.sec-head{max-width:46em;margin-bottom:30px}
-.sec-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,3.8vw,38px);font-weight:900;margin:0 0 10px;line-height:1.3}
+section{padding:52px 0;scroll-margin-top:58px}
+.sec-head{max-width:46em;margin-bottom:24px}
+.sec-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,3.8vw,38px);font-weight:900;margin:0 0 8px;line-height:1.3}
 .sec-head p{margin:0;color:var(--ink2);font-size:16px}
-.sec-tag{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--teal-ink);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-tag{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--teal-ink);margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .sec-tag::after{content:"";height:1px;flex:0 0 44px;background:var(--teal);opacity:.55}
 
 /* ---------- demo console ---------- */
-.demo-sec{background:var(--dark);color:var(--d-ink);padding-top:56px}
+.demo-sec{background:var(--dark);color:var(--d-ink);padding-top:24px;padding-bottom:44px}
+.demo-sec .sec-head{margin-bottom:16px}
+.demo-sec .sec-tag{margin-bottom:6px}
 .demo-sec .sec-head p{color:var(--d-ink2)}
 .demo-sec .sec-tag{color:#5eead4}
-.scenario-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.scenario-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .scenario-tabs button{
   background:var(--dark2);color:var(--d-ink2);border:1px solid var(--dark-line);
   border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;min-height:42px;
-  transition:all .15s ease;
+  display:inline-flex;align-items:center;gap:8px;transition:all .15s ease;
+}
+.scenario-tabs button .tab-count{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--d-ink2);
 }
 .scenario-tabs button:hover{color:#fff;border-color:#2dd4bf}
 .scenario-tabs button[aria-pressed="true"]{background:#14b8a6;border-color:#14b8a6;color:#03211c}
+.scenario-tabs button[aria-pressed="true"] .tab-count{background:rgba(3,33,28,.18);color:#03211c}
 .console{
   background:linear-gradient(180deg,#0c1e30,#081623);
   border:1px solid var(--dark-line);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);
@@ -150,92 +198,141 @@ section{padding:64px 0}
 .console-bar .dots{display:flex;gap:6px}
 .console-bar .dots i{width:10px;height:10px;border-radius:50%;background:#28465c;display:block}
 .console-bar .dots i:first-child{background:#f59e0b}
-.console-title{font-weight:900;font-size:17px;color:#fff}
+.console-title{font-weight:900;font-size:17px;color:#fff;min-width:0}
 .console-title small{font-weight:500;color:var(--d-ink2);font-size:12px;margin-left:8px;letter-spacing:.08em}
-.live-badge{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#5eead4;font-weight:700}
-.live-badge i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.console-body{display:grid;grid-template-columns:230px 1fr 262px;gap:0}
-.console-side{padding:18px;border-right:1px solid var(--dark-line)}
-.console-side.right{border-right:0;border-left:1px solid var(--dark-line)}
-.side-label{font-size:11px;letter-spacing:.22em;color:var(--d-ink2);font-weight:700;margin:0 0 12px}
-.kpi{padding:12px 0;border-bottom:1px dashed var(--dark-line)}
-.kpi:last-of-type{border-bottom:0}
-.kpi b{display:block;font-size:27px;font-weight:900;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
-.kpi b .unit{font-size:13px;color:#5eead4;font-weight:700;margin-left:3px}
-.kpi span{font-size:12.5px;color:var(--d-ink2)}
-.kpi .delta{font-size:12px;font-weight:700}
-.delta.up{color:#34d399}.delta.down{color:#fbbf24}
-.map-zone{position:relative;min-height:460px;background:
-  radial-gradient(600px 400px at 50% 42%,rgba(20,184,166,.10),transparent 65%),#071120}
-#mapCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mapPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#071120;display:block}
-#mapPhoto[hidden],#mapCanvas[hidden]{display:none}
-.map-photo-badge{position:absolute;left:14px;top:14px;z-index:3;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(8,22,36,.85);color:#5eead4;border:1px solid #14b8a6;backdrop-filter:blur(6px)}
-.map-photo-badge[hidden]{display:none}
-.layer-bar{
-  position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 28px);
+.console-actions{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.console-counter{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#5eead4;font-weight:600;white-space:nowrap}
+.icon-btn{
+  min-height:36px;height:36px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--dark-line);background:rgba(255,255,255,.04);color:var(--d-ink);
+  font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;
 }
-.layer-bar button{
-  min-height:38px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;
-  background:rgba(8,22,36,.82);color:var(--d-ink2);border:1px solid var(--dark-line);
-  backdrop-filter:blur(6px);transition:all .15s ease;
+.icon-btn:hover{border-color:#2dd4bf;color:#5eead4;background:rgba(20,184,166,.12)}
+.console-body{display:grid;grid-template-columns:268px 1fr;gap:0}
+.console-playlist{
+  padding:14px;border-right:1px solid var(--dark-line);
+  max-height:540px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1d3547 transparent;
 }
-.layer-bar button[aria-pressed="true"]{background:rgba(20,184,166,.22);color:#5eead4;border-color:#14b8a6}
-.map-detail{
-  position:absolute;left:14px;bottom:14px;right:14px;max-width:340px;
-  background:rgba(8,22,36,.88);border:1px solid var(--dark-line);border-radius:14px;
-  padding:13px 16px;backdrop-filter:blur(8px);
+.console-playlist::-webkit-scrollbar{width:6px}
+.console-playlist::-webkit-scrollbar-thumb{background:#1d3547;border-radius:99px}
+.side-label{font-size:11px;letter-spacing:.22em;color:var(--d-ink2);font-weight:700;margin:0 0 10px}
+.playlist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.playlist-item{
+  width:100%;display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;
+  text-align:left;padding:7px 8px;border-radius:11px;
+  background:transparent;border:1px solid transparent;color:var(--d-ink2);transition:all .15s ease;
 }
-.map-detail b{color:#fff;font-size:15px}
-.map-detail p{margin:3px 0 0;font-size:13px;color:var(--d-ink2)}
-.map-legend{
-  position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;
-  font-size:11.5px;color:var(--d-ink2);background:rgba(8,22,36,.82);
-  border:1px solid var(--dark-line);border-radius:999px;padding:7px 13px;
+.playlist-item:hover{background:rgba(255,255,255,.04);color:var(--d-ink)}
+.playlist-item[aria-current="true"]{
+  background:rgba(20,184,166,.15);border-color:rgba(20,184,166,.55);color:#fff;
 }
-.map-legend .ramp{width:74px;height:8px;border-radius:99px;background:linear-gradient(90deg,#134e4a,#14b8a6,#fbbf24)}
-@media (max-width:640px){.map-legend{display:none}.map-detail{max-width:none}}
-.chart-box{margin-bottom:22px}
-.bars{display:flex;align-items:flex-end;gap:7px;height:104px;padding-top:8px}
-.bars .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bars .bar i{
-  display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;
-  background:linear-gradient(180deg,#2dd4bf,#0d9488);transition:height .6s cubic-bezier(.22,1,.36,1);
+.playlist-thumb{
+  width:54px;height:38px;border-radius:6px;object-fit:cover;background:#071120;
+  border:1px solid rgba(255,255,255,.08);display:block;
 }
-.bars .bar.hot i{background:linear-gradient(180deg,#fbbf24,#d97706)}
-.bars .bar span{font-size:10.5px;color:var(--d-ink2);white-space:nowrap}
-.rank{list-style:none;margin:0;padding:0}
-.rank li{margin:0 0 6px}
-.rank button{
-  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
-  background:transparent;border:1px solid transparent;border-radius:11px;
-  padding:8px 10px;color:var(--d-ink);font-size:13.5px;min-height:42px;transition:all .15s ease;
+.playlist-meta{min-width:0}
+.playlist-meta .p-idx{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#5eead4;display:block;line-height:1.2}
+.playlist-meta .p-name{
+  display:block;font-size:13px;font-weight:600;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.rank button:hover{background:rgba(255,255,255,.04)}
-.rank button[aria-pressed="true"]{background:rgba(20,184,166,.14);border-color:rgba(20,184,166,.5)}
-.rank .no{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#5eead4;width:18px;flex:none}
-.rank .val{margin-left:auto;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
-.rank .track{flex:1;height:5px;border-radius:99px;background:#16303f;overflow:hidden;min-width:34px}
-.rank .track i{display:block;height:100%;background:#14b8a6;border-radius:99px;transition:width .6s ease}
-.feed{list-style:none;margin:0;padding:0}
-.feed li{
-  font-size:13px;color:var(--d-ink2);padding:9px 0 9px 18px;position:relative;
-  border-bottom:1px dashed var(--dark-line);
+.stage-col{display:flex;flex-direction:column;min-width:0}
+.stage-viewer{
+  position:relative;min-height:430px;height:430px;background:#050d17;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;
 }
-.feed li:last-child{border-bottom:0}
-.feed li::before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;background:#14b8a6}
-.feed li.warn::before{background:#f59e0b}
-.feed b{color:var(--d-ink);font-weight:700}
+#stageImg{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .2s ease}
+.stage-badge{
+  position:absolute;left:14px;top:14px;z-index:2;padding:6px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;background:rgba(8,22,36,.84);color:#5eead4;
+  border:1px solid rgba(20,184,166,.55);backdrop-filter:blur(6px);pointer-events:none;
+}
+.stage-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:42px;height:42px;min-height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(8,22,36,.78);color:#fff;
+  display:grid;place-items:center;font-size:20px;line-height:1;backdrop-filter:blur(6px);
+  transition:all .15s ease;
+}
+.stage-nav:hover{background:#14b8a6;border-color:#14b8a6;color:#03211c}
+.stage-nav.prev{left:12px}
+.stage-nav.next{right:12px}
+.stage-caption{
+  padding:16px 20px;border-top:1px solid var(--dark-line);background:rgba(255,255,255,.02);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+}
+.stage-caption-main{min-width:220px;flex:1}
+.stage-caption h3{margin:0 0 4px;font-size:16.5px;font-weight:900;color:#fff}
+.stage-caption p{margin:0;font-size:13.5px;color:var(--d-ink2);line-height:1.55}
+.stage-caption-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stage-caption-tags .chip{background:rgba(20,184,166,.12);border-color:rgba(45,212,191,.35);color:#5eead4;font-size:11.5px;padding:3px 10px}
+.stage-cta{
+  flex:none;min-height:40px;padding:8px 18px;border-radius:999px;
+  border:1px solid #14b8a6;background:rgba(20,184,166,.12);color:#5eead4;
+  font-weight:700;font-size:13.5px;transition:all .15s ease;
+}
+.stage-cta:hover{background:#14b8a6;color:#03211c}
+.thumb-strip{
+  display:flex;gap:8px;overflow-x:auto;padding:12px 14px;
+  border-top:1px solid var(--dark-line);background:#07131f;
+  scrollbar-width:thin;scrollbar-color:#1d3547 transparent;
+}
+.thumb-strip button{
+  flex:0 0 auto;width:96px;padding:0;border-radius:8px;overflow:hidden;
+  border:2px solid transparent;background:#050d17;min-height:58px;height:58px;
+  opacity:.62;transition:all .15s ease;
+}
+.thumb-strip button:hover{opacity:.9}
+.thumb-strip button[aria-current="true"]{border-color:#2dd4bf;opacity:1;box-shadow:0 0 0 2px rgba(45,212,191,.2)}
+.thumb-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-summary{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--dark-line);border-top:1px solid var(--dark-line);
+}
+@media (max-width:960px){
+  .cat-summary{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .cat-summary{grid-template-columns:1fr}
+}
+.cat-summary>div{background:rgba(12,28,44,.9);padding:14px 20px}
+.cat-summary small{display:block;font-size:11px;letter-spacing:.18em;color:var(--d-ink2);font-weight:700;margin-bottom:3px}
+.cat-summary span{font-size:13.5px;color:#fff;font-weight:600}
 .demo-note{margin-top:14px;font-size:13px;color:var(--d-ink2);display:flex;gap:8px;align-items:flex-start}
-@media (max-width:1020px){
-  .console-body{grid-template-columns:1fr}
-  .console-side{border-right:0;border-bottom:1px solid var(--dark-line)}
-  .console-side.right{border-left:0;border-top:1px solid var(--dark-line)}
-  .kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px}
-  .map-zone{min-height:400px;order:-1}
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(3,9,15,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
 }
-@media (max-width:560px){.map-zone{min-height:350px}.hero-kicker{font-size:11.5px;letter-spacing:.13em}}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.lightbox-cap{margin-top:14px;text-align:center;color:var(--d-ink);max-width:720px}
+.lightbox-cap b{display:block;font-size:16px;margin-bottom:4px}
+.lightbox-cap span{font-size:13.5px;color:var(--d-ink2)}
+.lightbox-close{
+  position:fixed;top:18px;right:20px;min-height:42px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--dark-line);background:rgba(12,28,44,.9);color:#fff;font-weight:700;font-size:14px;
+}
+.lightbox-close:hover{border-color:#2dd4bf;color:#5eead4}
+.lightbox-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;min-height:48px;
+  border-radius:50%;border:1px solid var(--dark-line);background:rgba(12,28,44,.88);color:#fff;
+  font-size:24px;display:grid;place-items:center;
+}
+.lightbox-nav:hover{background:#14b8a6;border-color:#14b8a6;color:#03211c}
+.lightbox-nav.prev{left:18px}.lightbox-nav.next{right:18px}
+@media (max-width:960px){
+  .console-body{grid-template-columns:1fr}
+  .console-playlist{display:none}
+  .stage-viewer{min-height:320px;height:56vw;max-height:420px}
+  .cat-summary{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .stage-viewer{min-height:240px}
+  .stage-nav{width:36px;height:36px;min-height:36px;font-size:18px}
+  .console-actions .icon-btn .btn-txt{display:none}
+  .hero-kicker{font-size:11.5px;letter-spacing:.13em}
+}
 
 /* ---------- services ---------- */
 .svc-list{border-top:1px solid var(--line)}
@@ -274,11 +371,16 @@ section{padding:64px 0}
 }
 
 /* ---------- cases + cred ---------- */
-.cases-sec{background:var(--bg2)}
+.cases-sec{
+  background:var(--dark);color:var(--d-ink);
+  --bg2:var(--dark);--panel:var(--dark2);--panel2:#12273a;
+  --ink:var(--d-ink);--ink2:var(--d-ink2);--line:var(--dark-line);
+  --teal:#2dd4bf;--teal-ink:#5eead4;
+}
 .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .case{
   background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px;box-shadow:0 4px 18px rgba(8,35,48,.05);
+  padding:24px;box-shadow:0 8px 26px rgba(0,0,0,.28);
 }
 .case .domain{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--teal-ink)}
 .case h3{margin:8px 0 8px;font-size:19px;font-weight:900;line-height:1.4}
@@ -291,7 +393,7 @@ section{padding:64px 0}
 .case.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
 .case.wide .running{
   text-align:center;padding:16px 22px;border-radius:14px;
-  background:var(--dark);color:var(--d-ink);min-width:170px;
+  background:#071320;border:1px solid rgba(45,212,191,.35);color:var(--d-ink);min-width:170px;
 }
 .case.wide .running b{display:block;color:#5eead4;font-size:15px}
 .case.wide .running span{font-size:12.5px;color:var(--d-ink2)}
@@ -373,16 +475,42 @@ section{padding:64px 0}
 @media (max-width:880px){.consult-grid{grid-template-columns:1fr}.output-card{position:static}}
 
 /* ---------- contact ---------- */
-.hero-contact{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:14.5px;color:var(--d-ink2)}
+.hero-contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .hero-contact .hc-label{margin-right:7px}
-.hero-contact a{color:#5eead4;text-decoration:none;font-weight:700}
+.hero-contact a{color:var(--teal-ink);text-decoration:none;font-weight:700}
 .hero-contact a:hover{text-decoration:underline}
-.contact-sec{background:var(--bg2)}
+.contact-sec{
+  background:var(--dark);color:var(--d-ink);
+  --bg2:var(--dark);--panel:var(--dark2);--panel2:#12273a;
+  --ink:var(--d-ink);--ink2:var(--d-ink2);--line:var(--dark-line);
+  --teal:#2dd4bf;--teal-ink:#5eead4;
+}
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
 .contact-intro p{color:var(--ink2);font-size:16px;margin:0 0 18px}
 .contact-intro .btn{color:var(--teal-ink);border-color:var(--teal)}
-.contact-intro .btn:hover{background:var(--teal);color:#fff}
-.contact-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(8,35,48,.05)}
+.contact-intro .btn:hover{background:var(--teal);color:#03211c}
+.wechat-qr-card{
+  margin-top:26px;display:inline-flex;align-items:center;gap:18px;
+  padding:16px 20px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 8px 26px rgba(0,0,0,.28);max-width:100%;
+}
+.wechat-qr-box{
+  width:132px;height:132px;flex:none;border-radius:12px;overflow:hidden;
+  background:#fff;padding:6px;display:grid;place-items:center;
+}
+.wechat-qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+.wechat-qr-box.is-empty{
+  background:var(--panel2);border:1px dashed var(--teal);color:var(--ink2);
+  font-size:12px;line-height:1.45;text-align:center;padding:10px;
+}
+.wechat-qr-text small{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--teal-ink);font-weight:700;margin-bottom:4px}
+.wechat-qr-text b{display:block;font-size:17px;color:#fff;margin-bottom:4px}
+.wechat-qr-text span{display:block;font-size:13px;color:var(--ink2);line-height:1.5}
+@media (max-width:480px){
+  .wechat-qr-card{flex-direction:column;align-items:flex-start;gap:12px}
+}
+.contact-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.28)}
 .contact-row{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .contact-row:last-child{border-bottom:0}
 .contact-ico{width:42px;height:42px;border-radius:12px;background:var(--panel2);color:var(--teal-ink);display:grid;place-items:center;flex:none}
@@ -395,9 +523,8 @@ section{padding:64px 0}
   padding:8px 18px;border-radius:999px;border:1px solid var(--teal);color:var(--teal-ink);
   background:transparent;font-weight:700;font-size:14px;text-decoration:none;transition:all .15s ease;
 }
-.contact-act:hover{background:var(--teal);color:#fff}
-.contact-act.primary{background:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.contact-act.primary,.contact-act:hover{color:#04211c}}
+.contact-act:hover{background:var(--teal);color:#03211c}
+.contact-act.primary{background:var(--teal);color:#03211c}
 .output-card .hint a{color:#5eead4;font-weight:700}
 .foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
 .foot-contact a{color:#5eead4;text-decoration:none;font-weight:600}
@@ -430,7 +557,7 @@ section{padding:64px 0}
 }
 
 /* ---------- faq / footer ---------- */
-.faq{max-width:820px}
+.faq{width:100%}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item:first-child{border-top:1px solid var(--line)}
 .faq-q{
@@ -440,9 +567,9 @@ section{padding:64px 0}
 }
 .faq-q .arr{color:var(--teal-ink);transition:transform .2s ease;flex:none;font-size:18px}
 .faq-item.open .faq-q .arr{transform:rotate(180deg)}
-.faq-a{display:none;padding:0 4px 22px;color:var(--ink2);font-size:15px;max-width:44em}
+.faq-a{display:none;padding:0 4px 22px;color:var(--ink2);font-size:15px}
 .faq-item.open .faq-a{display:block}
-footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{background:#050c14;border-top:1px solid var(--dark-line);color:var(--d-ink2);padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .foot-brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;color:#fff}
 .foot-in p{margin:4px 0 0;font-size:13.5px}
@@ -455,18 +582,19 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
 <nav class="nav" aria-label="页面导航">
   <div class="wrap nav-in">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span class="brand-mark">
+        <img src="case-images/shop-logo.png" alt="祥码 GIS 开发工作室 Logo">
       </span>
       <span>祥码 GIS<small>开发工作室</small></span>
     </a>
     <div class="nav-links">
+      <a class="active" aria-current="page" href="#top">首页</a>
       <a href="#demo">在线演示</a>
       <a href="#services">服务</a>
       <a href="#cases">案例与履历</a>
       <a href="#process">合作流程</a>
       <a href="#faq">常见问题</a>
-      <a class="nav-cta" href="#contact">联系我</a>
+      <a href="#contact">联系我</a>
     </div>
   </div>
 </nav>
@@ -474,26 +602,46 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
 <header class="hero" id="top">
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <div class="hero-kicker">GIS 定制开发 · WEBGIS · ARCGIS 二次开发</div>
-    <h1>把地图、数据和业务，<br>做成<span class="hl">能直接用的系统</span></h1>
-    <p class="hero-sub">17 年 GIS 一线经验，从桌面工具到 WebGIS 大屏、从空间分析到物种适生区建模。下面这台演示控制台可以直接点——切换场景、开关图层、点选区县，先看效果再谈需求。</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#demo">打开演示控制台
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="#consult">整理我的需求</a>
-      <a class="btn btn-ghost" href="https://shop59357860.taobao.com/" target="_blank" rel="noopener">进淘宝店铺</a>
+    <div class="hero-copy">
+      <div class="hero-kicker">GIS 定制开发 · WEBGIS · ARCGIS 二次开发</div>
+      <h1>把地图、数据和业务，<br>做成<span class="hl">能直接用的系统</span></h1>
+      <p class="hero-sub">17 年 GIS 一线经验，从桌面工具到 WebGIS 大屏、从空间分析到物种适生区建模。下面这台演示控制台收录了 4 大类 30 张真实交付截图——切换分类、逐张浏览、点击放大，先看真成果再谈需求。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">打开演示控制台
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#consult">整理我的需求</a>
+        <a class="btn btn-ghost" href="https://shop59357860.taobao.com/" target="_blank" rel="noopener">进淘宝店铺</a>
+      </div>
+      <div class="hero-contact">
+        <span><span class="hc-label">微信 / 手机</span><a href="tel:+8613681513675">13681513675</a></span>
+        <span><span class="hc-label">旺旺</span><a href="https://shop59357860.taobao.com/" target="_blank" rel="noopener">cgl316myh</a></span>
+        <span><span class="hc-label">邮箱</span><a href="mailto:cgl316myh@163.com">cgl316myh@163.com</a></span>
+      </div>
+      <div class="hero-cred-line" aria-label="核心资历">
+        <span><i></i>17 年 GIS 经验</span>
+        <span><i></i>21 个大型项目</span>
+        <span><i></i>测绘高级工程师</span>
+        <span><i></i>GIS 硕士</span>
+      </div>
     </div>
-    <div class="hero-contact">
-      <span><span class="hc-label">微信 / 手机</span><a href="tel:+8613681513675">13681513675</a></span>
-      <span><span class="hc-label">旺旺</span><a href="https://shop59357860.taobao.com/" target="_blank" rel="noopener">cgl316myh</a></span>
-      <span><span class="hc-label">邮箱</span><a href="mailto:cgl316myh@163.com">cgl316myh@163.com</a></span>
-    </div>
-    <div class="hero-stats">
-      <div><b>17<span class="unit">年</span></b><span>GIS 行业经验</span></div>
-      <div><b>21<span class="unit">个</span></b><span>大型 GIS 项目</span></div>
-      <div><b>高级工程师</b><span>测绘专业职称</span></div>
-      <div><b>硕士</b><span>森林经理 / GIS 方向</span></div>
+    <div class="hero-cats" aria-label="四大真实交付分类快捷预览">
+      <button type="button" class="hero-cat-card" data-jump-cat="0">
+        <div class="hc-img-wrap"><img src="case-images/WebGIS数据大屏/智慧矿山一张图1.png" alt="WebGIS数据大屏预览"></div>
+        <div class="hc-meta"><span class="hc-name">WebGIS 数据大屏</span><span class="hc-cnt">9张</span></div>
+      </button>
+      <button type="button" class="hero-cat-card" data-jump-cat="1">
+        <div class="hc-img-wrap"><img src="case-images/MaxEnt适生区分析/中药材区划分析系统主界面.png" alt="MaxEnt适生区分析预览"></div>
+        <div class="hc-meta"><span class="hc-name">MaxEnt 适生区分析</span><span class="hc-cnt">4张</span></div>
+      </button>
+      <button type="button" class="hero-cat-card" data-jump-cat="2">
+        <div class="hc-img-wrap"><img src="case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.png" alt="ArcEngine 桌面工具预览"></div>
+        <div class="hc-meta"><span class="hc-name">ArcEngine 桌面工具</span><span class="hc-cnt">11张</span></div>
+      </button>
+      <button type="button" class="hero-cat-card" data-jump-cat="3">
+        <div class="hc-img-wrap"><img src="case-images/其他/无人机航线批量规划.png" alt="其他工具与采集预览"></div>
+        <div class="hc-meta"><span class="hc-name">其他</span><span class="hc-cnt">6张</span></div>
+      </button>
     </div>
   </div>
 </header>
@@ -502,66 +650,74 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
 <section class="demo-sec" id="demo">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-tag">INTERACTIVE DEMO</div>
+      <div class="sec-tag">REAL DELIVERABLES</div>
       <h2>演示控制台：四种典型交付长这样</h2>
-      <p>切换下方场景，地图、指标和图表会一起换。大屏、ArcEngine 与风险区划场景直接用真实案例截图（已脱敏）；MaxEnt 暂无可公开截图，用示意图并标注示例。右侧排行可以点选查看说明。</p>
+      <p>按真实项目目录整理，共收录 30 张实际交付截图（已脱敏加水印）。切换下方分类，点击左侧清单或缩略图逐张查看，点击大图可全屏放大。</p>
     </div>
 
-    <div class="scenario-tabs" role="group" aria-label="演示场景">
-      <button type="button" data-scenario="dashboard" aria-pressed="true">WebGIS 数据大屏</button>
-      <button type="button" data-scenario="maxent" aria-pressed="false">MaxEnt 适生区分析</button>
-      <button type="button" data-scenario="arcengine" aria-pressed="false">ArcEngine 桌面工具</button>
-      <button type="button" data-scenario="risk" aria-pressed="false">风险区划与预警</button>
-    </div>
+    <div class="scenario-tabs" role="tablist" aria-label="案例分类" id="catTabs"></div>
 
     <div class="console">
       <div class="console-bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="console-title"><span id="consoleTitle">智慧矿山监测一张图</span><small id="consoleSub">WEBGIS · 真实案例截图</small></span>
-        <span class="live-badge"><i></i>演示运行中</span>
-      </div>
-      <div class="console-body">
-        <aside class="console-side">
-          <p class="side-label">核心指标</p>
-          <div class="kpi-row" id="kpiBox"></div>
-        </aside>
-
-        <div class="map-zone">
-          <canvas id="mapCanvas" aria-label="演示地图：区划填色、监测点与热力图层示意" hidden></canvas>
-          <img id="mapPhoto" alt="真实案例截图" hidden>
-          <span class="map-photo-badge" id="mapPhotoBadge" hidden>真实案例截图 · 已脱敏</span>
-          <div class="layer-bar" role="group" aria-label="图层开关">
-            <button type="button" data-layer="choropleth" aria-pressed="true">区划填色</button>
-            <button type="button" data-layer="points" aria-pressed="true">监测点</button>
-            <button type="button" data-layer="heat" aria-pressed="false">热力图</button>
-            <button type="button" data-layer="routes" aria-pressed="true">巡查轨迹</button>
-          </div>
-          <div class="map-detail" id="mapDetail">
-            <b id="detailTitle">真实案例截图</b>
-            <p id="detailText">图中为实际运行的智慧矿山一张图（客户名称与地址已打码）；两侧指标与排行是示例数据，真实项目接入您的业务数据。</p>
-          </div>
-          <div class="map-legend"><span id="legendLow">低</span><span class="ramp" aria-hidden="true"></span><span id="legendHigh">高</span></div>
+        <span class="console-title"><span id="consoleTitle">WebGIS 数据大屏</span><small id="consoleSub">WebGIS · 一张图 · 智能绘图 · 轨迹规划</small></span>
+        <div class="console-actions">
+          <span class="console-counter" id="stageCounter">1 / 9</span>
+          <button type="button" class="icon-btn" id="openLightboxBtn" aria-label="全屏查看大图">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span class="btn-txt">放大</span>
+          </button>
         </div>
+      </div>
 
-        <aside class="console-side right">
-          <div class="chart-box">
-            <p class="side-label" id="chartLabel">近 7 日趋势</p>
-            <div class="bars" id="chartBox"></div>
-          </div>
-          <p class="side-label" id="rankLabel">区县排行（点选定位）</p>
-          <ul class="rank" id="rankBox"></ul>
-          <p class="side-label" style="margin-top:22px">最新动态</p>
-          <ul class="feed" id="feedBox"></ul>
+      <div class="console-body">
+        <aside class="console-playlist" aria-label="当前分类截图清单">
+          <p class="side-label">当前分类截图</p>
+          <ul class="playlist-list" id="playlistBox"></ul>
         </aside>
+
+        <div class="stage-col">
+          <div class="stage-viewer" id="stageViewer" title="点击全屏放大查看">
+            <span class="stage-badge" id="stageBadge">真实案例截图 · 已脱敏</span>
+            <button type="button" class="stage-nav prev" id="stagePrev" aria-label="上一张">‹</button>
+            <img id="stageImg" alt="真实案例截图">
+            <button type="button" class="stage-nav next" id="stageNext" aria-label="下一张">›</button>
+          </div>
+          <div class="stage-caption">
+            <div class="stage-caption-main">
+              <h3 id="stageTitle"></h3>
+              <p id="stageDesc"></p>
+              <div class="stage-caption-tags" id="stageTags"></div>
+            </div>
+            <button type="button" class="stage-cta" id="stageConsultBtn">按这一类整理咨询 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="thumb-strip" id="thumbStrip" aria-label="缩略图快速切换"></div>
+
+      <div class="cat-summary">
+        <div><small>覆盖场景</small><span id="sumScenes"></span></div>
+        <div><small>核心技术栈</small><span id="sumStack"></span></div>
+        <div><small>开发语言</small><span id="sumLangs"></span></div>
+        <div><small>数据库</small><span id="sumDb"></span></div>
       </div>
     </div>
+
     <p class="demo-note">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01"/></svg>
-      <span>控制台地图：WebGIS 大屏、ArcEngine、风险区划为真实案例截图（客户信息已脱敏），MaxEnt 为示意图（标注示例）；两侧指标、图表与排行为示例数据。您的项目会按实际数据、底图与业务规则定制开发。</span>
+      <span>支持键盘左右方向键切换截图、Esc 关闭全屏预览。全部截图均来自真实项目交付界面、出图样张与建模常用数据源，实际项目按您的数据、底图与业务规则定制开发。</span>
     </p>
   </div>
-<div class="case-gallery wrap" style="margin-top:28px;padding-bottom:8px"><h3 style="margin:0 0 6px">真实案例截图</h3><p style="margin:0 0 16px;opacity:.75">以下为实际项目界面与出图样张（客户名称等敏感信息已打码或裁掉）。</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px"><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-siyang.jpg" data-case="siyang" alt="WebGIS 一张图 · 供水管网" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>WebGIS 一张图 · 供水管网</b><br><span style="opacity:.8;font-size:.92em">城乡一体化供水工程现状图：水厂、水源地与一至三级管网分层控制，点击要素查属性。线上运行系统实截，标题已打码。</span></figcaption></figure><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-huzhou.jpg" data-case="huzhou" alt="数字孪生 · 航道工程" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>数字孪生 · 航道工程</b><br><span style="opacity:.8;font-size:.92em">正射影像 + BIM/征拆红线/航道中心线叠加，图层目录与量测工具。项目现场实拍截图，地址栏已裁掉。</span></figcaption></figure><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-arcengine.jpg" data-case="arcengine" alt="ArcEngine 自动出图 · 勘测定界图" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>ArcEngine 自动出图 · 勘测定界图</b><br><span style="opacity:.8;font-size:.92em">勘测定界图批量套模板出图：红线、界址点与边长标注自动生成。真实出图样张，项目名与单位已裁掉。</span></figcaption></figure><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-landuse.jpg" data-case="landuse" alt="ArcEngine 自动出图 · 土地利用现状图" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>ArcEngine 自动出图 · 土地利用现状图</b><br><span style="opacity:.8;font-size:.92em">土地利用现状图自动出图：图例只列图幅内实际可见类型，用地面积自动标注。真实出图样张，已脱敏裁切。</span></figcaption></figure><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-mine.jpg" data-case="mine" alt="WebGIS 一张图 · 智慧矿山" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>WebGIS 一张图 · 智慧矿山</b><br><span style="opacity:.8;font-size:.92em">环境在线监测、边坡与雨量监测同屏：影像底图叠加监测点位，阈值预警实时提示。线上运行系统实截，客户名称与地址已打码。</span></figcaption></figure><figure style="margin:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden"><img src="case-images/case-vehicle.jpg" data-case="vehicle" alt="WebGIS · 车载运行平台轨迹规划" style="width:100%;display:block"><figcaption style="padding:12px 14px"><b>WebGIS · 车载运行平台轨迹规划</b><br><span style="opacity:.8;font-size:.92em">起终点与途经点轨迹规划：路径自动生成、手绘路径、停留时长与轨迹保存。实际项目界面截图。</span></figcaption></figure></div></div>
 </section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="案例截图放大预览">
+  <button type="button" class="lightbox-close" id="lightboxClose">关闭 ×</button>
+  <button type="button" class="lightbox-nav prev" id="lbPrev" aria-label="上一张">‹</button>
+  <img id="lbImg" alt="">
+  <button type="button" class="lightbox-nav next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lightbox-cap"><b id="lbTitle"></b><span id="lbDesc"></span></div>
+</div>
 
 <!-- ============ SERVICES ============ -->
 <section id="services">
@@ -581,13 +737,13 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
     <div class="sec-head">
       <div class="sec-tag">TRACK RECORD</div>
       <h2>做过的项目类型</h2>
-      <p>以下为匿名概括，不展示客户数据与内部界面。沟通时可按您的行业聊相近的做法。</p>
+      <p>以下为典型项目类型概括，具体客户敏感信息已脱敏。沟通时可按您的行业聊相近的做法。</p>
     </div>
     <div class="case-grid">
       <article class="case wide">
         <div>
           <div class="domain">智慧环保 · WEBGIS</div>
-          <h3>苏环智汇云 WebGIS 平台</h3>
+          <h3>环境 WebGIS 平台</h3>
           <p>环保业务一张图：监测点位、空间查询与专题图层叠加，浏览器直接访问。系统持续运行维护中，是「交付后长期可用」的典型形态。</p>
           <div class="tech"><span class="chip">OpenLayers</span><span class="chip">GeoServer</span><span class="chip">空间数据库</span></div>
         </div>
@@ -606,14 +762,14 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
         <div class="tech"><span class="chip">热点分析</span><span class="chip">风险区划</span><span class="chip">ArcGIS</span></div>
       </article>
       <article class="case">
-        <div class="domain">应急值守 · 实时系统</div>
-        <h3>国际强震值守系统</h3>
-        <p>震情信息实时上图、影响范围快速圈定，值守场景下要的是快和稳，系统按这个标准打磨。</p>
-        <div class="tech"><span class="chip">实时上图</span><span class="chip">缓冲分析</span><span class="chip">值守大屏</span></div>
+        <div class="domain">生态与环境 · WEBGIS 一张图</div>
+        <h3>智慧矿山一张图</h3>
+        <p>环境在线监测、边坡与雨量监测同屏展示，影像底图叠加监测点位与阈值预警，支撑矿山常态化监管。</p>
+        <div class="tech"><span class="chip">实时监测</span><span class="chip">影像底图</span><span class="chip">预警大屏</span></div>
       </article>
       <article class="case">
         <div class="domain">资源普查 · 数据系统</div>
-        <h3>新疆中药资源普查系统</h3>
+        <h3>中药资源普查系统</h3>
         <p>普查数据采集、标本与产地信息管理、空间分布展示，野外数据最终沉淀成可查询的系统。</p>
         <div class="tech"><span class="chip">数据管理</span><span class="chip">空间查询</span><span class="chip">SuperMap</span></div>
       </article>
@@ -651,16 +807,17 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
           <h3>资质与荣誉</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>测绘高级工程师</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>硕士，森林经理 / GIS 方向（西北农林科技大学）</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>新疆维吾尔自治区科技进步二等奖</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>硕士，GIS 方向</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>新疆维吾尔自治区科技进步一、二等奖</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>21 个大型 GIS 项目交付经验</span></li>
           </ul>
           <div class="stack">
             <h4>核心技术栈</h4>
             <div style="display:flex;flex-wrap:wrap;gap:7px">
-              <span class="chip">ArcEngine · C#</span><span class="chip">ArcGIS JS API</span>
-              <span class="chip">OpenLayers</span><span class="chip">GeoServer</span>
-              <span class="chip">SuperMap</span><span class="chip">GDAL</span>
+              <span class="chip">ArcEngine · C#</span><span class="chip">Spring Boot</span>
+              <span class="chip">MyBatis</span><span class="chip">OpenLayers</span>
+              <span class="chip">GeoServer</span><span class="chip">SuperMap</span>
+              <span class="chip">GDAL</span>
             </div>
           </div>
         </div>
@@ -709,7 +866,7 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
         </div>
         <div class="field">
           <label for="needText">具体想实现什么</label>
-          <textarea id="needText" placeholder="例：有一批监测点位和区县边界，想做一个网页大屏，能按区县看指标排名，点点位看详情。"></textarea>
+          <textarea id="needText" placeholder="例：有一批监测点位和区县边界，想做一个网页大屏，能按区县看指标排名，点击点位看详情。"></textarea>
         </div>
         <div class="field">
           <span class="flabel">手头数据情况</span>
@@ -751,6 +908,17 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq" id="faqBox"></div>
+  </div>
+</section>
+
 <!-- ============ CONTACT ============ -->
 <section class="contact-sec" id="contact">
   <div class="wrap">
@@ -760,6 +928,18 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
         <h2 style="font-family:'Noto Serif SC',serif;font-size:clamp(26px,3.8vw,38px);font-weight:900;margin:0 0 14px;line-height:1.3">联系方式</h2>
         <p>任选一种都能找到我。需求复杂的话，建议先用上方工具把咨询文本整理好，再粘贴到旺旺或微信，沟通效率最高；急事直接打电话。</p>
         <a class="btn" href="#consult">先整理咨询文本</a>
+        <div class="wechat-qr-card">
+          <div class="wechat-qr-box" id="wechatQrBox">
+            <img src="case-images/wechat-qr.png" alt="扫描二维码添加微信 13681513675" onerror="this.parentElement.classList.add('is-empty');this.parentElement.textContent='请将微信二维码放入 case-images/wechat-qr.png';">
+          </div>
+          <div class="wechat-qr-text">
+            <small>WECHAT QR</small>
+            <b>扫码添加微信</b>
+            <span>微信号：<span class="mono" style="display:inline;color:#fff">13681513675</span></span>
+            <span>微信名称：<span style="display:inline;color:#fff">灵</span></span>
+            <span>手机微信扫一扫或长按识别</span>
+          </div>
+        </div>
       </div>
       <div class="contact-list">
         <div class="contact-row">
@@ -789,17 +969,6 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">FAQ</div>
-      <h2>常见问题</h2>
-    </div>
-    <div class="faq" id="faqBox"></div>
   </div>
 </section>
 
@@ -834,296 +1003,233 @@ footer{background:var(--dark);color:var(--d-ink2);padding:44px 0 calc(40px + max
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ================= demo data ================= */
-var DISTRICTS = ["城东区","城西区","城南区","城北区","临江区","高新区","经开区","生态区","滨湖区","空港区","文创区","山地区"];
-/* abstract district polygons, normalized 0..1 coords (schematic, not real geography) */
-var POLYS = [
-  [[.06,.16],[.30,.08],[.40,.24],[.34,.42],[.14,.44],[.05,.30]],
-  [[.30,.08],[.55,.06],[.62,.20],[.52,.36],[.40,.24]],
-  [[.55,.06],[.80,.10],[.88,.26],[.72,.40],[.62,.20]],
-  [[.80,.10],[.95,.18],[.94,.42],[.82,.52],[.72,.40],[.88,.26]],
-  [[.05,.30],[.14,.44],[.20,.66],[.08,.82],[.04,.58]],
-  [[.14,.44],[.34,.42],[.44,.58],[.36,.78],[.20,.66]],
-  [[.34,.42],[.52,.36],[.64,.50],[.56,.72],[.44,.58]],
-  [[.52,.36],[.72,.40],[.82,.52],[.74,.76],[.56,.72],[.64,.50]],
-  [[.20,.66],[.36,.78],[.34,.94],[.12,.92],[.08,.82]],
-  [[.36,.78],[.56,.72],[.62,.90],[.44,.96],[.34,.94]],
-  [[.56,.72],[.74,.76],[.80,.92],[.62,.90]],
-  [[.74,.76],[.82,.52],[.94,.42],[.95,.70],[.80,.92]]
-];
-var SCENARIOS = {
-  dashboard:{
-    title:"智慧矿山监测一张图", sub:"WEBGIS · 真实案例截图",
-    photo:"mine", photoAlt:"WebGIS 一张图 · 智慧矿山真实案例截图",
-    photoNote:"图中为实际运行的智慧矿山一张图：环境在线监测、边坡与雨量监测，影像底图叠加监测点位（客户名称与地址已打码）；两侧指标与排行是示例数据。",
-    legend:["优","差"], ramp:["#0f766e","#14b8a6","#f59e0b","#ef4444"],
-    values:[.32,.48,.66,.55,.28,.74,.60,.22,.40,.52,.70,.45],
-    kpis:[["128","个","监测站点","▲ 4 本周新增","up"],["6","条","今日预警","2 条已处置","down"],
-          ["5","分钟","数据更新间隔","实时接入","up"],["24","个","覆盖区县","全域覆盖","up"]],
-    chartLabel:"近 7 日空气质量指数", chart:[62,58,71,66,54,49,57], chartHot:2,
-    chartDays:["周一","周二","周三","周四","周五","周六","周日"],
-    rankLabel:"区县综合指数排行（点选定位）",
-    rank:[[0,86],[5,79],[6,74],[3,68],[1,61]],
-    rankUnit:"分",
-    detail:function(d,v){return "综合指数 "+v+" 分 · 监测站 "+(9+d*2)+" 个 · 最近更新 5 分钟前。真实项目中点击区县可下钻到站点明细与历史曲线。";},
-    feed:[["<b>城东区</b> PM2.5 小时均值回落至优良区间",0],
-          ["<b>高新区</b> 3 号站数据延迟，已自动重连",1],
-          ["<b>生态区</b> 新增 2 个水质监测点并上线",0]]
+/* ================= real case showcase console ================= */
+var CATEGORIES = [
+  {
+    id:"webgis",
+    folder:"WebGIS数据大屏",
+    label:"WebGIS 数据大屏",
+    sub:"WebGIS · 一张图 · 智能绘图 · 轨迹规划",
+    pick:"WebGIS 数据大屏",
+    scenes:"生态与环境、矿山监测、供水管网、航道影像、车载轨迹、城市设施、智能绘图",
+    stack:"Spring Boot / MyBatis / Bootstrap / OpenLayers / ArcEngine / GeoServer",
+    langs:"C# / Java / Python / Scala / JavaScript",
+    db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
+    items:[
+      {src:"case-images/WebGIS数据大屏/智慧矿山一张图1.png",title:"智慧矿山一张图",desc:"环境在线监测、边坡与雨量监测同屏展示，影像底图叠加点位与阈值预警。",tags:["一张图","实时监测","影像底图"]},
+      {src:"case-images/WebGIS数据大屏/泗阳县农乡一体化供水工程.png",title:"泗阳县农乡一体化供水工程",desc:"水厂、水源地与一至三级供水管网分层控制，支持点击要素查询属性信息。",tags:["供水管网","分层控制","属性查询"]},
+      {src:"case-images/WebGIS数据大屏/湖州影像图显示.png",title:"湖州影像图显示（航道工程）",desc:"正射影像叠加征拆红线 / 航道中心线，配套图层目录与量测工具。",tags:["正射影像","航道工程","图层量测"]},
+      {src:"case-images/WebGIS数据大屏/车载运行平台系统01.png",title:"车载运行平台系统 · 界面一",desc:"面向车辆调度与轨迹管理的 WebGIS 平台，支持起终点与途经点规划。",tags:["车载平台","轨迹规划","调度"]},
+      {src:"case-images/WebGIS数据大屏/车载运行平台系统02.png",title:"车载运行平台系统 · 界面二",desc:"支持自动路径生成、手绘路径、停留时长配置与历史轨迹保存。",tags:["手绘路径","轨迹回放","状态管理"]},
+      {src:"case-images/WebGIS数据大屏/城市公共设施.png",title:"城市公共设施 WebGIS",desc:"城市公共设施空间分布展示、分类检索与地图交互查询。",tags:["公共设施","空间检索","WebGIS"]},
+      {src:"case-images/WebGIS数据大屏/管网系统.png",title:"管网系统一张图",desc:"地下/市政管网数据可视化管理，支持图层开关与管线详情查看。",tags:["管网系统","可视化","台账联动"]},
+      {src:"case-images/WebGIS数据大屏/webGis智能绘图.png",title:"WebGIS 智能绘图 · 操作界面",desc:"浏览器端在线绘图标注与专题图配置，减少桌面端手工制图步骤。",tags:["在线绘图","专题配置","Web端"]},
+      {src:"case-images/WebGIS数据大屏/webGis智能绘图输出.png",title:"WebGIS 智能绘图 · 出图成果",desc:"智能绘图自动输出规范图件，直接用于汇报、归档与业务审批。",tags:["自动出图","成果导出","规范排版"]}
+    ]
   },
-  maxent:{
-    title:"物种适生区预测 · MaxEnt（示意图）", sub:"生态建模 · 示例示意",
-    photo:null, photoNote:"MaxEnt 暂无可公开的真实截图，此图为示意图：区划、数值均为示例。真实交付为适生区等级图、响应曲线与变量贡献表。",
-    legend:["不适生","高适生"], ramp:["#1e293b","#166534","#22c55e","#fde68a"],
-    values:[.18,.30,.52,.70,.24,.58,.44,.88,.36,.64,.78,.60],
-    kpis:[["0.912","","模型 AUC","预测精度优良","up"],["86","个","物种分布点","野外调查记录","up"],
-          ["12.4","%","高适生区占比","集中于东南部","up"],["19","个","环境变量","气候 + 地形 + 土壤","up"]],
-    chartLabel:"环境变量贡献率（%）", chart:[34,26,18,12,6,4], chartHot:0,
-    chartDays:["年均温","降水","海拔","坡度","土壤","其他"],
-    rankLabel:"各区高适生面积占比（点选定位）",
-    rank:[[7,41],[6,33],[3,27],[5,22],[2,15]],
-    rankUnit:"%",
-    detail:function(d,v){return "高适生面积占比 "+v+"% · 分布点 "+(6+d*3)+" 个。交付包含适生区等级图、响应曲线与变量贡献表，可直接用于论文与报告。";},
-    feed:[["<b>模型验证</b> 10 次重复 AUC 标准差 0.018",0],
-          ["<b>变量筛选</b> 已剔除共线性过高的 3 个变量",0],
-          ["<b>制图</b> 适生区等级图已按出图规范排版",0]]
+  {
+    id:"maxent",
+    folder:"MaxEnt适生区分析",
+    label:"MaxEnt 适生区分析",
+    sub:"生态建模 · 环境变量 · 因子权重与区划",
+    pick:"MaxEnt / 区划分析",
+    scenes:"生态与环境、药用植物/物种适生区建模、环境因子筛选、区划评价与出图",
+    stack:"Spring Boot / MyBatis / Bootstrap / MaxEnt / WorldClim / HWSD v2.0 / GDAL",
+    langs:"C# / Java / Python / Scala / JavaScript",
+    db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
+    items:[
+      {src:"case-images/MaxEnt适生区分析/中药材区划分析系统主界面.png",title:"中药材区划分析系统 · 主界面",desc:"围绕中药材适生区与产地分布的一体化分析系统主界面，串联数据与区划结果。",tags:["区划分析","中药材","系统界面"]},
+      {src:"case-images/MaxEnt适生区分析/中药材区划分析系统因子权重.png",title:"中药材区划分析系统 · 因子权重",desc:"支持多环境变量因子权重配置与调整，直观反馈不同因子对区划结果的贡献。",tags:["因子权重","参数配置","模型调优"]},
+      {src:"case-images/MaxEnt适生区分析/1798373657.png",title:"WorldClim 生物气候数据源",desc:"采用 30 秒至 10 分多分辨率气候变量（气温、降水、辐射、风速、水汽压 GeoTiff）。",tags:["WorldClim","气候变量","数据源"]},
+      {src:"case-images/MaxEnt适生区分析/1798373667.png",title:"HWSD v2.0 全球土壤数据库",desc:"引入 1km 分辨率、覆盖 30,000+ 土壤单元与 7 层土层属性的土壤环境变量数据。",tags:["HWSD v2.0","土壤数据","特征工程"]}
+    ]
   },
-  arcengine:{
-    title:"勘测定界自动出图 · 真实样张", sub:"ARCENGINE · C# 桌面工具",
-    photo:"arcengine", photoAlt:"ArcEngine 自动出图 · 勘测定界图真实样张",
-    photoNote:"图中为 ArcEngine 自动出图的真实勘测定界图样张：红线、界址点与边长标注自动生成（项目名与单位已裁掉）；两侧指标与排行是示例数据。",
-    legend:["待处理","已完成"], ramp:["#334155","#0369a1","#38bdf8","#a5f3fc"],
-    values:[.85,.72,.40,.28,.92,.64,.50,.34,.78,.58,.44,.24],
-    kpis:[["340","幅","批处理图幅","一键批量出图","up"],["26","条","数据检查规则","拓扑 / 属性 / 编码","up"],
-          ["8","套","出图模板","图例图廓自动套用","up"],["12","分钟","单批处理耗时","原手工约 2 天","up"]],
-    chartLabel:"各图幅类型数量", chart:[96,74,58,47,39,26], chartHot:0,
-    chartDays:["宗地图","界址图","分布图","点之记","总平面","其他"],
-    rankLabel:"各区图幅完成率（点选定位）",
-    rank:[[4,96],[0,88],[1,81],[8,74],[5,67]],
-    rankUnit:"%",
-    detail:function(d,v){return "图幅完成率 "+v+"% · 检查问题 "+(12-d)+" 处已标注。工具在 ArcGIS 桌面端内运行，样式进模板、代码只套数据，换项目不用改程序。";},
-    feed:[["<b>批处理</b> 第 3 批 62 幅图已输出 PDF",0],
-          ["<b>数据检查</b> 发现 4 处面重叠，已定位标注",1],
-          ["<b>模板</b> 图例只列图幅内实际可见类型",0]]
+  {
+    id:"arcengine",
+    folder:"arcEngine桌面工具",
+    label:"ArcEngine 桌面工具",
+    sub:"C# 二次开发 · 自动出图 · 数据质检 · 行业库管理",
+    pick:"ArcEngine 二次开发",
+    scenes:"生态与环境、勘界自动出图组卷、图幅遗漏检查、省级基础库、风险评估与城市更新",
+    stack:"ArcEngine / .NET WinForms / Spring Boot / MyBatis / Bootstrap / MDB & FileGDB",
+    langs:"C# / Java / Python / Scala / JavaScript",
+    db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
+    items:[
+      {src:"case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统01.png",title:"勘界报告自动出图与组卷系统 · 01",desc:"自动套用模板生成勘测定界图件，红线、界址点与边长标注批量输出。",tags:["自动出图","组卷","模板套打"]},
+      {src:"case-images/arcEngine桌面工具/勘界报告自动出图与组卷系统02.png",title:"勘界报告自动出图与组卷系统 · 02",desc:"结合报告流程自动归集图件与表格成果，大幅缩短手工排版耗时。",tags:["勘界报告","批处理","成果归档"]},
+      {src:"case-images/arcEngine桌面工具/湖南省基础地理信息数据库管理系统.png",title:"湖南省基础地理信息数据库管理系统",desc:"面向省级基础地理数据的入库、更新、浏览、查询分析与权限日志管理。",tags:["省级建库","C/S架构","历史回溯"]},
+      {src:"case-images/arcEngine桌面工具/湖南基础地理信息系统.png",title:"湖南基础地理信息系统",desc:"配套基础地理数据浏览、专题制图、统计分析与数据提取输出功能。",tags:["基础地理","制图输出","空间分析"]},
+      {src:"case-images/arcEngine桌面工具/内蒙古标准图幅遗漏检查系统.png",title:"内蒙古标准图幅遗漏检查系统",desc:"标准图幅批量加载、检索统计、遗漏检查与栅格图格式转换。",tags:["图幅检查","数据质检","格式转换"]},
+      {src:"case-images/arcEngine桌面工具/中国输入传染病传播风险评估地理信息管理系统.png",title:"中国输入传染病传播风险评估系统",desc:"基于地理信息管理病例与环境风险因子，支撑传播风险评估与决策展示。",tags:["公共卫生","风险评估","空间管理"]},
+      {src:"case-images/arcEngine桌面工具/城市更新潜力评价与验证系统.png",title:"城市更新潜力评价与验证系统 · 01",desc:"构建评价指标与空间模型，支持城市更新潜力片区识别与可视化。",tags:["城市更新","潜力评价","指标模型"]},
+      {src:"case-images/arcEngine桌面工具/城市更新潜力评价与验证系统2.png",title:"城市更新潜力评价与验证系统 · 02",desc:"评价结果多维度验证与对比展示，辅助规划审批与决策汇报。",tags:["结果验证","专题制图","规划辅助"]},
+      {src:"case-images/arcEngine桌面工具/1798373320.png",title:"合肥市滑坡灾害信息管理系统",desc:"支持地图浏览、制图、量算以及滑坡灾害编目与分布特征分析。",tags:["地质灾害","编目管理","分布特征"]},
+      {src:"case-images/arcEngine桌面工具/1798373324.png",title:"武汉市智慧学校管理系统",desc:"整合高校、医院、道路与管网图层，提供路线规划与周边设施检索。",tags:["智慧校园","路线规划","周边检索"]},
+      {src:"case-images/arcEngine桌面工具/1798373353.png",title:"空间查询与选择工具定制",desc:"包含学校/商超/路网图层的空间分析、栅格计算、容限配置与版式视图。",tags:["空间分析","栅格计算","工具定制"]}
+    ]
   },
-  risk:{
-    title:"土地利用现状区划 · 真实样张", sub:"空间分析 · 区划制图",
-    photo:"landuse", photoAlt:"土地利用现状图真实出图样张",
-    photoNote:"图中为真实土地利用现状图出图样张：图例只列图幅内实际可见类型，用地面积自动标注（已脱敏裁切）；风险区划同理按因子分级填色，两侧指标与排行是示例数据。",
-    legend:["低风险","高风险"], ramp:["#14532d","#65a30d","#f59e0b","#dc2626"],
-    values:[.40,.58,.82,.66,.30,.74,.90,.48,.36,.62,.78,.54],
-    kpis:[["3","个","高风险区","需重点布防","down"],["42","处","隐患点位","已分级管理","up"],
-          ["15","分钟","预警推送时效","短信 + 系统弹窗","up"],["92","%","隐患整改率","本月提升 6 个百分点","up"]],
-    chartLabel:"近 6 个月风险事件数", chart:[8,11,9,14,12,7], chartHot:3,
-    chartDays:["1月","2月","3月","4月","5月","6月"],
-    rankLabel:"区县风险指数排行（点选定位）",
-    rank:[[6,91],[2,84],[5,76],[3,69],[1,58]],
-    rankUnit:"分",
-    detail:function(d,v){return "风险指数 "+v+" 分 · 隐患点 "+(4+d*2)+" 处。风险因子权重可调，区划结果随数据更新自动重算并推送预警。";},
-    feed:[["<b>经开区</b> 风险指数升至高风险，已推送预警",1],
-          ["<b>临江区</b> 2 处隐患完成整改并销号",0],
-          ["<b>研判</b> 本周风险区划已更新至最新数据",0]]
+  {
+    id:"other",
+    folder:"其他",
+    label:"其他",
+    sub:"无人机航线 · KML 编辑 · 轨迹合并 · 移动端采集",
+    pick:"GIS 定制开发",
+    scenes:"生态与环境、无人机航线规划、KML扩展属性编辑、多机回放合并、外业移动采集",
+    stack:"Spring Boot / MyBatis / Bootstrap / KML / XML / Android 外业采集",
+    langs:"C# / Java / Python / Scala / JavaScript",
+    db:"Oracle / MySQL / PostgreSQL / SQL Server / SQLite",
+    items:[
+      {src:"case-images/其他/无人机航线批量规划.png",title:"无人机航线批量规划",desc:"按作业区域批量生成无人机飞行航线参数，减少外业逐条手工规划工作量。",tags:["无人机","批量规划","外业效率"]},
+      {src:"case-images/其他/KML扩展数据编辑器.png",title:"KML 扩展数据编辑器",desc:"可视化读取与编辑 KML 扩展字段（ExtendedData），方便与行业平台对接。",tags:["KML","属性编辑","工具软件"]},
+      {src:"case-images/其他/多机总回放合并.png",title:"多机总回放合并",desc:"将多台设备或架次的轨迹数据统一时间轴合并回放，便于综合复盘与核查。",tags:["多机合并","轨迹回放","数据处理"]},
+      {src:"case-images/其他/移动端采集系统.jpg",title:"移动端采集系统 · 界面一",desc:"面向野外调查与巡检的手机端采集工具，支持位置定位与记录上报。",tags:["移动端","外业采集","现场作业"]},
+      {src:"case-images/其他/移动端采集系统02.jpg",title:"移动端采集系统 · 界面二",desc:"支持采集表单录入、属性维护与图斑/点位现场关联。",tags:["表单录入","图斑关联","离线支持"]},
+      {src:"case-images/其他/移动端采集系统03.jpg",title:"移动端采集系统 · 界面三",desc:"外业成果汇总查看与数据回传，衔接桌面端或 WebGIS 管理系统。",tags:["数据回传","外业核查","移动GIS"]}
+    ]
   }
-};
-
-/* seeded points / routes */
-function seeded(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
-var rnd = seeded(20261227);
-var POINTS=[]; for(var i=0;i<46;i++){POINTS.push({x:.07+rnd()*.88,y:.09+rnd()*.84,r:2+rnd()*3.4,w:rnd()});}
-var ROUTES=[
-  [[.10,.80],[.26,.62],[.40,.52],[.55,.40],[.72,.34],[.88,.24]],
-  [[.14,.22],[.30,.34],[.46,.46],[.60,.60],[.74,.74],[.86,.86]]
 ];
 
-var state={scenario:"dashboard",layers:{choropleth:true,points:true,heat:false,routes:true},selected:-1};
-var canvas=document.getElementById("mapCanvas"),ctx=canvas.getContext("2d");
-var dashOffset=0,rafId=null;
+var demoState = { catIdx: 0, itemIdx: 0 };
+var catTabsEl = document.getElementById("catTabs");
+var playlistEl = document.getElementById("playlistBox");
+var thumbStripEl = document.getElementById("thumbStrip");
+var stageImgEl = document.getElementById("stageImg");
+var lightboxEl = document.getElementById("lightbox");
+var lbImgEl = document.getElementById("lbImg");
 
-function hexLerp(a,b,t){
-  function p(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
-  var A=p(a),B=p(b);
-  return "rgb("+A.map(function(v,i){return Math.round(v+(B[i]-v)*t);}).join(",")+")";
-}
-function rampColor(ramp,v){
-  var seg=Math.min(ramp.length-2,Math.floor(v*(ramp.length-1)));
-  return hexLerp(ramp[seg],ramp[seg+1],v*(ramp.length-1)-seg);
-}
-function drawMap(){
-  var rect=canvas.parentElement.getBoundingClientRect();
-  var dpr=Math.min(window.devicePixelRatio||1,2);
-  var W=Math.max(280,rect.width),H=Math.max(280,rect.height);
-  if(canvas.width!==Math.round(W*dpr)){canvas.width=W*dpr;canvas.height=H*dpr;}
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-  var sc=SCENARIOS[state.scenario];
-  var pad=26, mw=W-pad*2, mh=H-pad*2;
-  function X(x){return pad+x*mw;} function Y(y){return pad+y*mh;}
-
-  /* graticule */
-  ctx.strokeStyle="rgba(125,211,252,.07)";ctx.lineWidth=1;
-  for(var g=1;g<8;g++){ctx.beginPath();ctx.moveTo(X(g/8),pad);ctx.lineTo(X(g/8),H-pad);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(pad,Y(g/8));ctx.lineTo(W-pad,Y(g/8));ctx.stroke();}
-
-  /* districts */
-  POLYS.forEach(function(poly,idx){
-    ctx.beginPath();
-    poly.forEach(function(pt,j){ if(j===0)ctx.moveTo(X(pt[0]),Y(pt[1])); else ctx.lineTo(X(pt[0]),Y(pt[1])); });
-    ctx.closePath();
-    if(state.layers.choropleth){
-      ctx.fillStyle=rampColor(sc.ramp,sc.values[idx]);
-      ctx.globalAlpha=state.selected===-1||state.selected===idx?0.82:0.38;
-      ctx.fill();ctx.globalAlpha=1;
-    }
-    ctx.strokeStyle=state.selected===idx?"#fbbf24":"rgba(186,230,253,.4)";
-    ctx.lineWidth=state.selected===idx?2.6:1.1;
-    ctx.stroke();
-  });
-
-  /* heat */
-  if(state.layers.heat){
-    POINTS.forEach(function(p){
-      var r=34+p.w*46;
-      var grad=ctx.createRadialGradient(X(p.x),Y(p.y),0,X(p.x),Y(p.y),r);
-      grad.addColorStop(0,"rgba(248,113,113,.5)");
-      grad.addColorStop(.45,"rgba(251,191,36,.28)");
-      grad.addColorStop(1,"rgba(251,191,36,0)");
-      ctx.fillStyle=grad;ctx.beginPath();ctx.arc(X(p.x),Y(p.y),r,0,Math.PI*2);ctx.fill();
+function renderTabs(){
+  catTabsEl.innerHTML = CATEGORIES.map(function(c, i){
+    var active = i === demoState.catIdx;
+    return '<button type="button" role="tab" aria-selected="'+active+'" aria-pressed="'+active+'" data-cat="'+i+'">'+
+      c.label + '<span class="tab-count">'+c.items.length+'</span></button>';
+  }).join("");
+  catTabsEl.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      demoState.catIdx = parseInt(btn.getAttribute("data-cat"), 10);
+      demoState.itemIdx = 0;
+      renderTabs();
+      renderCategory();
     });
-  }
+  });
+}
 
-  /* routes */
-  if(state.layers.routes){
-    ROUTES.forEach(function(route,ri){
-      ctx.beginPath();
-      route.forEach(function(pt,j){ if(j===0)ctx.moveTo(X(pt[0]),Y(pt[1])); else ctx.lineTo(X(pt[0]),Y(pt[1])); });
-      ctx.strokeStyle=ri===0?"rgba(94,234,212,.9)":"rgba(125,211,252,.75)";
-      ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.lineDashOffset=-dashOffset;ctx.stroke();ctx.setLineDash([]);
-      route.forEach(function(pt){
-        ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),3.2,0,Math.PI*2);
-        ctx.fillStyle="#0b1c2c";ctx.fill();
-        ctx.strokeStyle=ri===0?"#5eead4":"#7dd3fc";ctx.lineWidth=1.6;ctx.stroke();
+function renderCategory(){
+  var cat = CATEGORIES[demoState.catIdx];
+  document.getElementById("consoleTitle").textContent = cat.label;
+  document.getElementById("consoleSub").textContent = cat.sub;
+  document.getElementById("sumScenes").textContent = cat.scenes;
+  document.getElementById("sumStack").textContent = cat.stack;
+  document.getElementById("sumLangs").textContent = cat.langs;
+  document.getElementById("sumDb").textContent = cat.db;
+
+  playlistEl.innerHTML = cat.items.map(function(it, i){
+    var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<li><button type="button" class="playlist-item" data-item="'+i+'" aria-current="'+(i===demoState.itemIdx)+'">'+
+      '<img class="playlist-thumb" src="'+it.src+'" alt="" loading="lazy">'+
+      '<span class="playlist-meta"><span class="p-idx">#'+num+'</span><span class="p-name" title="'+it.title+'">'+it.title+'</span></span>'+
+      '</button></li>';
+  }).join("");
+
+  thumbStripEl.innerHTML = cat.items.map(function(it, i){
+    return '<button type="button" data-item="'+i+'" aria-current="'+(i===demoState.itemIdx)+'" title="'+it.title+'">'+
+      '<img src="'+it.src+'" alt="'+it.title+'" loading="lazy"></button>';
+  }).join("");
+
+  function bindPick(container){
+    container.querySelectorAll("button[data-item]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        demoState.itemIdx = parseInt(btn.getAttribute("data-item"), 10);
+        renderActiveItem();
       });
     });
   }
+  bindPick(playlistEl);
+  bindPick(thumbStripEl);
+  renderActiveItem();
+}
 
-  /* points */
-  if(state.layers.points){
-    POINTS.forEach(function(p){
-      ctx.beginPath();ctx.arc(X(p.x),Y(p.y),p.r+3.4,0,Math.PI*2);
-      ctx.fillStyle="rgba(45,212,191,.18)";ctx.fill();
-      ctx.beginPath();ctx.arc(X(p.x),Y(p.y),p.r,0,Math.PI*2);
-      ctx.fillStyle=p.w>.82?"#fbbf24":"#5eead4";ctx.fill();
-      ctx.strokeStyle="rgba(4,32,28,.65)";ctx.lineWidth=1;ctx.stroke();
-    });
+function renderActiveItem(){
+  var cat = CATEGORIES[demoState.catIdx];
+  var item = cat.items[demoState.itemIdx];
+  stageImgEl.src = item.src;
+  stageImgEl.alt = item.title;
+  document.getElementById("stageCounter").textContent = (demoState.itemIdx + 1) + " / " + cat.items.length;
+  document.getElementById("stageBadge").textContent = cat.folder + " · 真实截图";
+  document.getElementById("stageTitle").textContent = item.title;
+  document.getElementById("stageDesc").textContent = item.desc;
+  document.getElementById("stageTags").innerHTML = item.tags.map(function(t){
+    return '<span class="chip">'+t+'</span>';
+  }).join("");
+
+  playlistEl.querySelectorAll("button[data-item]").forEach(function(b){
+    var on = parseInt(b.getAttribute("data-item"), 10) === demoState.itemIdx;
+    b.setAttribute("aria-current", on ? "true" : "false");
+    if(on){ b.scrollIntoView({block:"nearest", behavior: reduced ? "auto" : "smooth"}); }
+  });
+  thumbStripEl.querySelectorAll("button[data-item]").forEach(function(b){
+    var on = parseInt(b.getAttribute("data-item"), 10) === demoState.itemIdx;
+    b.setAttribute("aria-current", on ? "true" : "false");
+    if(on){ b.scrollIntoView({inline:"nearest", block:"nearest", behavior: reduced ? "auto" : "smooth"}); }
+  });
+
+  if(!lightboxEl.hidden){ syncLightbox(); }
+}
+
+function stepItem(delta){
+  var len = CATEGORIES[demoState.catIdx].items.length;
+  demoState.itemIdx = (demoState.itemIdx + delta + len) % len;
+  renderActiveItem();
+}
+function syncLightbox(){
+  var item = CATEGORIES[demoState.catIdx].items[demoState.itemIdx];
+  lbImgEl.src = item.src;
+  lbImgEl.alt = item.title;
+  document.getElementById("lbTitle").textContent = item.title;
+  document.getElementById("lbDesc").textContent = item.desc;
+}
+function openLightbox(){
+  syncLightbox();
+  lightboxEl.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox(){
+  lightboxEl.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("stagePrev").addEventListener("click", function(e){ e.stopPropagation(); stepItem(-1); });
+document.getElementById("stageNext").addEventListener("click", function(e){ e.stopPropagation(); stepItem(1); });
+document.getElementById("stageViewer").addEventListener("click", openLightbox);
+document.getElementById("openLightboxBtn").addEventListener("click", openLightbox);
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", function(){ stepItem(-1); });
+document.getElementById("lbNext").addEventListener("click", function(){ stepItem(1); });
+lightboxEl.addEventListener("click", function(e){ if(e.target === lightboxEl) closeLightbox(); });
+document.addEventListener("keydown", function(e){
+  if(!lightboxEl.hidden){
+    if(e.key === "Escape") closeLightbox();
+    else if(e.key === "ArrowLeft") stepItem(-1);
+    else if(e.key === "ArrowRight") stepItem(1);
+    return;
   }
-}
-function animate(){
-  if(reduced)return;
-  dashOffset+=0.35;drawMap();
-  rafId=requestAnimationFrame(animate);
-}
-function startAnim(){ if(!rafId&&!reduced) rafId=requestAnimationFrame(animate); }
-function stopAnim(){ if(rafId){cancelAnimationFrame(rafId);rafId=null;} }
-
-function defaultDetail(){
-  var sc=SCENARIOS[state.scenario];
-  document.getElementById("detailTitle").textContent=sc.photo?"真实案例截图":"示意图 · 示例数据";
-  document.getElementById("detailText").textContent=sc.photoNote;
-}
-function renderScenario(){
-  var sc=SCENARIOS[state.scenario];
-  var photo=document.getElementById("mapPhoto"),badge=document.getElementById("mapPhotoBadge");
-  var layerBar=document.querySelector(".layer-bar"),legend=document.querySelector(".map-legend");
-  if(sc.photo){
-    var srcImg=document.querySelector('img[data-case="'+sc.photo+'"]');
-    if(srcImg)photo.src=srcImg.src;
-    photo.alt=sc.photoAlt||"真实案例截图";
-    photo.hidden=false;badge.hidden=false;canvas.hidden=true;
-    if(layerBar)layerBar.style.display="none";
-    if(legend)legend.style.display="none";
-  }else{
-    photo.hidden=true;badge.hidden=true;canvas.hidden=false;
-    if(layerBar)layerBar.style.display="";
-    if(legend)legend.style.display="";
+  var demoRect = document.getElementById("demo").getBoundingClientRect();
+  if(demoRect.top < window.innerHeight && demoRect.bottom > 0){
+    if(e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+    if(e.key === "ArrowLeft") stepItem(-1);
+    else if(e.key === "ArrowRight") stepItem(1);
   }
-  document.getElementById("consoleTitle").textContent=sc.title;
-  document.getElementById("consoleSub").textContent=sc.sub;
-  document.getElementById("legendLow").textContent=sc.legend[0];
-  document.getElementById("legendHigh").textContent=sc.legend[1];
-  document.querySelector(".map-legend .ramp").style.background=
-    "linear-gradient(90deg,"+sc.ramp.join(",")+")";
-
-  document.getElementById("kpiBox").innerHTML=sc.kpis.map(function(k){
-    return '<div class="kpi"><b>'+k[0]+(k[1]?'<span class="unit">'+k[1]+'</span>':'')+
-      '</b><span>'+k[2]+'</span><br><span class="delta '+k[4]+'">'+k[3]+'</span></div>';
-  }).join("");
-
-  document.getElementById("chartLabel").textContent=sc.chartLabel;
-  var max=Math.max.apply(null,sc.chart);
-  document.getElementById("chartBox").innerHTML=sc.chart.map(function(v,i){
-    return '<div class="bar'+(i===sc.chartHot?' hot':'')+'"><i style="height:'+
-      Math.max(8,Math.round(v/max*78))+'px" title="'+v+'"></i><span>'+sc.chartDays[i]+'</span></div>';
-  }).join("");
-
-  document.getElementById("rankLabel").textContent=sc.rankLabel;
-  var rmax=sc.rank[0][1];
-  document.getElementById("rankBox").innerHTML=sc.rank.map(function(r,i){
-    return '<li><button type="button" data-district="'+r[0]+'" data-value="'+r[1]+
-      '" aria-pressed="'+(state.selected===r[0])+'"><span class="no">0'+(i+1)+'</span><span>'+
-      DISTRICTS[r[0]]+'</span><span class="track"><i style="width:'+Math.round(r[1]/rmax*100)+
-      '%"></i></span><span class="val">'+r[1]+sc.rankUnit+'</span></button></li>';
-  }).join("");
-
-  document.getElementById("feedBox").innerHTML=sc.feed.map(function(f){
-    return '<li class="'+(f[1]?'warn':'')+'">'+f[0]+'</li>';
-  }).join("");
-
-  document.querySelectorAll("#rankBox button").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var d=parseInt(btn.getAttribute("data-district"),10);
-      var v=parseInt(btn.getAttribute("data-value"),10);
-      state.selected=(state.selected===d?-1:d);
-      document.querySelectorAll("#rankBox button").forEach(function(b){
-        b.setAttribute("aria-pressed",parseInt(b.getAttribute("data-district"),10)===state.selected?"true":"false");
-      });
-      if(state.selected===-1){
-        defaultDetail();
-      }else{
-        document.getElementById("detailTitle").textContent=DISTRICTS[d];
-        document.getElementById("detailText").textContent=sc.detail(d,v);
-      }
-      drawMap();
-    });
-  });
-  drawMap();
-}
-
-document.querySelectorAll(".scenario-tabs button").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    document.querySelectorAll(".scenario-tabs button").forEach(function(b){b.setAttribute("aria-pressed","false");});
-    btn.setAttribute("aria-pressed","true");
-    state.scenario=btn.getAttribute("data-scenario");
-    state.selected=-1;
-    renderScenario();
-    defaultDetail();
-  });
 });
-document.querySelectorAll(".layer-bar button").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var layer=btn.getAttribute("data-layer");
-    state.layers[layer]=!state.layers[layer];
-    btn.setAttribute("aria-pressed",state.layers[layer]?"true":"false");
-    drawMap();
+document.getElementById("stageConsultBtn").addEventListener("click", function(){
+  var pick = CATEGORIES[demoState.catIdx].pick;
+  document.querySelectorAll("#pickService button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.textContent.trim() === pick ? "true" : "false");
   });
+  if(typeof renderConsult === "function") renderConsult();
+  document.getElementById("consult").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
 });
-var resizeTimer;
-window.addEventListener("resize",function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(drawMap,120);});
-if("IntersectionObserver" in window){
-  new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting)startAnim(); else stopAnim(); });
-  },{threshold:.05}).observe(canvas);
-}else{startAnim();}
-renderScenario();
-defaultDetail();
+
+renderTabs();
+renderCategory();
 
 /* ================= services ================= */
 var SERVICES=[
@@ -1288,6 +1394,83 @@ document.querySelectorAll(".faq-q").forEach(function(q){
     if(!open){item.classList.add("open");q.setAttribute("aria-expanded","true");}
   });
 });
+/* ================= nav active state + scroll spy ================= */
+var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+function setActiveNav(target){
+  navLinks.forEach(function(link){
+    var on = link === target;
+    link.classList.toggle("active", on);
+    if(on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+var clickLockUntil = 0;
+navLinks.forEach(function(link){
+  link.addEventListener("click", function(){
+    clickLockUntil = Date.now() + 700;
+    setActiveNav(link);
+  });
+});
+var brandLink = document.querySelector(".brand");
+if(brandLink && navLinks.length){
+  brandLink.addEventListener("click", function(){
+    clickLockUntil = Date.now() + 700;
+    setActiveNav(navLinks[0]);
+  });
+}
+var spyTargets = navLinks.map(function(link){
+  var id = (link.getAttribute("href") || "").replace(/^#/, "");
+  return { link: link, el: id ? document.getElementById(id) : null };
+}).filter(function(item){ return item.el; });
+function updateNavByScroll(){
+  if(Date.now() < clickLockUntil) return;
+  var marker = window.scrollY + 140;
+  var current = spyTargets[0];
+  spyTargets.forEach(function(item){
+    if(item.el.offsetTop <= marker) current = item;
+  });
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8){
+    current = spyTargets[spyTargets.length - 1];
+  }
+  if(current) setActiveNav(current.link);
+}
+document.querySelectorAll("[data-jump-cat]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var idx = parseInt(btn.getAttribute("data-jump-cat"), 10);
+    if(!isNaN(idx) && idx >= 0 && idx < CATEGORIES.length){
+      demoState.catIdx = idx;
+      demoState.itemIdx = 0;
+      renderTabs();
+      renderCategory();
+    }
+    var demoEl = document.getElementById("demo");
+    if(demoEl){
+      clickLockUntil = Date.now() + 700;
+      var demoNav = document.querySelector('.nav-links a[href="#demo"]');
+      if(demoNav && typeof setActiveNav === "function") setActiveNav(demoNav);
+      demoEl.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    }
+  });
+});
+/* ================= default entry at #top ================= */
+if("scrollRestoration" in history){
+  history.scrollRestoration = "manual";
+}
+function ensureTopEntry(){
+  var navEntry = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType("navigation")[0] : null;
+  var isReload = navEntry && navEntry.type === "reload";
+  if(!location.hash || isReload){
+    try{ history.replaceState(null, "", "#top"); }catch(e){ location.hash = "#top"; }
+    window.scrollTo(0, 0);
+  }
+}
+ensureTopEntry();
+window.addEventListener("scroll", updateNavByScroll, { passive: true });
+if(!location.hash || location.hash === "#top"){
+  setActiveNav(navLinks[0]);
+}else{
+  updateNavByScroll();
+}
 })();
 </script>
 </body>
