@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xrd199xj-hugo-xiangma-gis-demo.apps-2.websson.cloud/sitemap.xml
