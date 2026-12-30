@@ -1,0 +1,3 @@
+baseURL = "https://xrd199xj-hugo-xiangma-gis-demo.apps-2.websson.cloud/"
+title = "祥码 GIS 开发工作室 · 综合演示"
+disableKinds = ["taxonomy", "term"]
