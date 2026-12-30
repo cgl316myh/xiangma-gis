@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cgl316myh.github.io/xiangma-gis/sitemap.xml
